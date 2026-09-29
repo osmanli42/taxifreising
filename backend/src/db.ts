@@ -82,6 +82,13 @@ export async function initializeDatabase(): Promise<void> {
     } catch (e: any) {
       if (e.code !== 'ER_DUP_FIELDNAME') throw e;
     }
+    // Admin (flughafen-muenchen.taxi → System) can hide inquiries it deliberately left
+    // unanswered from the "stuck inquiries" health warning without touching them.
+    try {
+      await conn.execute(`ALTER TABLE tf_inquiries ADD COLUMN dismissed_at DATETIME DEFAULT NULL`);
+    } catch (e: any) {
+      if (e.code !== 'ER_DUP_FIELDNAME') throw e;
+    }
     console.log('Database initialized successfully.');
   } finally {
     await conn.end().catch(() => {});
