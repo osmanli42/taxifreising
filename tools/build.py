@@ -9,7 +9,8 @@ lies = lambda *p: open(os.path.join(T, *p), encoding='utf-8').read()
 SITE = 'https://taxifreising.de/'
 TEL, TELN = '0151 4162 0000', 'tel:+4915141620000'
 WA = 'https://wa.me/4915141620000'
-G = json.loads(lies('karte.json'))
+G = json.loads(lies('karte.json'))  # Fahrzeiten für den Abflugrechner
+LK = json.loads(lies('landkreis.json'))  # Landkreiskarte, gebaut mit tools/karte.py
 PREISE = json.loads(lies('preise.json'))  # Beispielpreise, neu holen mit: bun tools/preise.ts
 FERN = sorted(map(tuple, PREISE['fern']))
 euro = lambda p: f'{p:.2f}'.replace('.', ',') + ' €' if p % 1 else f'{int(p)} €'
@@ -24,9 +25,13 @@ def ico(n, k=20, cls=''):
 # ── Stil und Skript ──────────────────────────────────────────────
 css = lies('zusatz.css').replace('/*BASIS*/', lies('basis.css'))
 open(os.path.join(F, 'styles.css'), 'w', encoding='utf-8').write(css)
-js = lies('site.js').replace('@D@', json.dumps(G['D'], separators=(',', ':'))).replace('@WEGE@', json.dumps(PREISE['wege'], separators=(',', ':')))
+schon = set(re.findall(r"\['(\w+)', '", lies('site.js')))
+neu = [z for z in LK['ziele'] if z['adr'] and z['id'] not in schon]
+js = lies('site.js').replace('@GEMEINDEN@', '\n'.join(f"  ['{z['id']}', '{z['name']}', 'Landkreis Freising', '{z['adr']}', 0]," for z in neu)).replace('@D@', json.dumps(G['D'], separators=(',', ':')))
 open(os.path.join(F, 'site.js'), 'w', encoding='utf-8').write(js)
-V = hashlib.sha1((css + js).encode()).hexdigest()[:8]
+kjs = 'window.LK=' + json.dumps(dict(LK, osrm=None, preis=PREISE['wege'], flugzeug=re.search(r'<path d="([^"]+)"', lies('icons', 'airplane-fill.svg'))[1], ziele=[{k: v for k, v in z.items() if k != 'adr'} for z in LK['ziele']]), ensure_ascii=False, separators=(',', ':')) + ';'
+open(os.path.join(F, 'karte.js'), 'w', encoding='utf-8').write(kjs)
+V = hashlib.sha1((css + js + kjs).encode()).hexdigest()[:8]
 
 # ── Bausteine ────────────────────────────────────────────────────
 NAV = [('flughafentransfer.html', 'Flughafentransfer'), ('preise.html', 'Tarife'), ('fuhrpark.html', 'Fahrzeuge'), ('leistungen.html', 'Leistungen'), ('kontakt.html', 'Kontakt')]
@@ -48,25 +53,25 @@ def feld(i, label, attrs='', cls='f', name=None, wert=''):
     return f'<div class="{cls}"><label for="{i}">{label}</label><input class="in" id="{i}" name="{name or i}" {attrs}{wert}></div>'
 
 
-def karte():
-    L = dict(fs=('Freising', -13, -8, 'end'), muc=('Flughafen', 14, 2, 'start'), moo=('Moosburg', 12, -6, 'start'), erd=('Erding', 13, 6, 'start'), hbm=('Hallbergmoos', 10, 20, 'start'), neu=('Neufahrn', -12, -4, 'end'), ush=('Unterschleißheim', -14, -12, 'end'), are=('Allianz Arena', -13, 5, 'end'), mes=('Messe München', 14, 6, 'start'), hbf=('München Hbf', -13, 6, 'end'), dac=('Dachau', 2, 27, 'middle'), lan=('Landshut', -14, 2, 'end'))
-    m = [f'<svg class="map" viewBox="0 0 640 {G["H"]}" role="img" aria-label="Karte der Fahrstrecken rund um Freising. Die gewählte Strecke ist gelb markiert.">']
-    m += [f'<path class="r" d="{d}"/>' for d in G['R'].values()]
-    for a, d in G['R'].items():
-        m.append(f'<path class="c" data-w="{a}" pathLength="1" d="{d}"/><path class="a" data-w="{a}" pathLength="1" d="{d}"/>')
-    for k, (n, dx, dy, an) in L.items():
-        x, y = G['X'][k]
-        m.append(f'<g class="lb" data-o="{k}"><circle cx="{x}" cy="{y}" r="6"/><text x="{x+dx}" y="{y+dy}" text-anchor="{an}">{n}</text></g>')
-    return ''.join(m) + '</svg>'
-
-
 def rechner(ab='fs'):
+    """Karte mit allen Gemeinden im Landkreis, Ergebnis und Liste. Preise stehen fertig im HTML, Skript in site.js"""
+    n = {z['id']: z for z in LK['ziele']}; andere = 'muc' if ab == 'fs' else 'fs'; w = PREISE['wege'][ab]
+    gem = sorted((z['id'] for z in LK['ziele'] if z['lk'] and z['id'] != 'fs'), key=lambda i: n[i]['name'].replace('ö', 'o'))
+    kurz = {'hbm', 'neu', 'moo', 'ech', 'hbf'}
+    def zeile(i):
+        p = w.get(i)
+        return f'<li{"" if i in kurz or i in ("fs", "muc") else " data-mehr"}{"" if p else " hidden"}><button type="button" class="way{" on" if i == andere else ""}" data-z="{i}" aria-pressed="{"true" if i == andere else "false"}"><span>{"München Hbf" if i == "hbf" else n[i]["name"]}</span><i>{round(p[1]) if p else ""} km</i><b>{euro(p[0]) if p else ""}</b></button></li>'
+    p = w[andere]
     return f'''<div class="duo">
-<div class="plan">{karte()}</div>
+<div class="plan" id="landkarte"><svg class="map" role="img" aria-label="Karte des Landkreises Freising mit allen 24 Gemeinden und dem Flughafen München. Alle Ziele stehen auch in der Liste."></svg>
+<div class="kz2"><button type="button" id="kplus" aria-label="Karte vergrößern">{ico("plus")}</button><button type="button" id="kminus" aria-label="Karte verkleinern">{ico("minus")}</button></div>
+<button type="button" class="kganz" id="kganz" hidden>Ganzer Landkreis</button><small class="osm">© OpenStreetMap</small></div>
 <div class="liste">
-{seg('id="ab" style="margin-bottom:8px;background:#DCE5EA"', 'Startpunkt', [('fs', 'Ab Freising'), ('muc', 'Ab Flughafen')], 0 if ab == 'fs' else 1)}
-<div id="wege" data-ab="{ab}"></div>
-<a class="btn k" id="wegbuchen" href="index.html#buchen" style="margin-top:12px">Diese Strecke buchen</a>
+{seg('id="ab" style="background:#DCE5EA"', 'Startpunkt', [('fs', 'Ab Freising'), ('muc', 'Ab Flughafen')], 0 if ab == 'fs' else 1)}
+<div class="erg" aria-live="polite"><p><b id="kw">{n[ab]["name"]} nach {n[andere]["name"]}</b><span id="kk">{str(p[1]).replace(".", ",")} km, etwa {p[2]} Min.</span></p><strong id="kp">{euro(p[0])}</strong></div>
+<a class="btn k" id="wegbuchen" href="index.html#buchen">Diese Strecke buchen</a>
+<ul id="wege" data-ab="{ab}">{"".join(map(zeile, ["muc", "fs"] + gem + ["erd", "are", "mes", "hbf"]))}</ul>
+<button type="button" class="btn o" id="wegemehr">Alle Gemeinden zeigen</button>
 </div></div>'''
 
 
@@ -145,11 +150,11 @@ def seite(datei, titel, beschr, inhalt, start=False, bar=True, index=True, skrip
 <div style="background:#fff;border-radius:14px;padding:12px 16px;width:max-content;height:max-content"><img src="images/logo.webp" alt="Freising Taxi" width="163" height="200" style="height:92px;width:auto" loading="lazy"></div>
 <ul><li><a href="flughafentransfer.html">Flughafentransfer</a></li><li><a href="preise.html">Tarife</a></li><li><a href="fuhrpark.html">Fahrzeuge</a></li><li><a href="leistungen.html">Leistungen</a></li></ul>
 <ul><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li></ul>
-<p style="font-size:15px;line-height:1.55">N &amp; N Taxi GbR<br>Eisvogelweg 2, 85356 Freising<br><br>{'Foto Domberg: vuxi (CC BY 3.0), Wikimedia Commons, zugeschnitten. ' if 'domberg' in inhalt else ''}{'Strecken: © OpenStreetMap-Mitwirkende.' if 'class="map"' in inhalt else ''}{'<br><br>' if 'domberg' in inhalt or 'class="map"' in inhalt else ''}© 2026 N &amp; N Taxi GbR</p>
+<p style="font-size:15px;line-height:1.55">N &amp; N Taxi GbR<br>Eisvogelweg 2, 85356 Freising<br><br>{'Foto Domberg: vuxi (CC BY 3.0), Wikimedia Commons, zugeschnitten. ' if 'domberg' in inhalt else ''}{'Strecken: © OpenStreetMap-Mitwirkende.' if 'id="landkarte"' in inhalt else ''}{'<br><br>' if 'domberg' in inhalt or 'id="landkarte"' in inhalt else ''}© 2026 N &amp; N Taxi GbR</p>
 </div></footer>
 {f'<div class="bar">{anruf("o", "Anruf")}{chat("Chat")}<a class="btn y" href="{hier}">Fahrt buchen</a></div>' if bar else ''}
 </div>
-<script src="site.js?v={V}"></script>
+{f'<script src="karte.js?v={V}"></script>' if 'id="landkarte"' in inhalt else ''}<script src="site.js?v={V}"></script>
 {f'<script>{skript}</script>' if skript else ''}
 </body>
 </html>
@@ -225,7 +230,7 @@ start = f'''<section class="hero fahrt" id="buchen">
 </section>
 
 {sec(f"""<h2>Was kostet die Fahrt?</h2>
-<p class="lead" style="margin-top:14px">Ziel antippen, Strecke und Preis sehen. Die Preise gelten für bis zu 4 Personen und eine einfache Fahrt.</p>
+<p class="lead" style="margin-top:14px">Gemeinde auf der Karte oder in der Liste antippen. Die Preise gelten bis zur Ortsmitte, für bis zu 4 Personen und eine einfache Fahrt.</p>
 {rechner()}
 {TARIF}
 <p style="margin-top:22px;color:#445766;font-size:16px;max-width:86ch">Wenn Sie online buchen, sehen Sie den Festpreis für Ihre genaue Adresse vorher. Ohne Vorbestellung gilt der Taxitarif des Landkreises Freising (oben, Stand Juni 2026).</p>
@@ -281,8 +286,8 @@ seite('index.html', 'Taxi Freising – 24/7 Taxiservice & Flughafentransfer Mün
 seite('flughafentransfer.html', 'Flughafentransfer – Taxi Freising', 'Flughafentransfer Freising: Transfer zum/vom Flughafen München. Festpreise für alle Strecken. Tel: 0151 4162 0000',
       kopf('Zum Flughafen München', 'Wir holen Sie zu Hause ab und bringen Sie direkt zu Ihrem Terminal. Ihr Auto bleibt in der Garage, das Gepäck tragen wir.', 'ankunft.webp', 'Fahrer im Anzug hält am Ausgang ein Schild mit der Aufschrift Herzlich Willkommen', buchen('?von=fsx&amp;nach=muc') + anruf('o'))
       + sec(LUFT)
-      + sec(f'''<h2>Kurze Strecken ab Flughafen</h2>
-<p class="lead" style="margin-top:14px">Preise für bis zu 4 Personen, einfache Fahrt. Zur Messe und zum Hauptbahnhof gilt ein amtlicher Festpreis.</p>{rechner('muc')}''')
+      + sec(f'''<h2>Vom Flughafen in den Landkreis und nach München</h2>
+<p class="lead" style="margin-top:14px">Preise bis zur Ortsmitte, für bis zu 4 Personen, einfache Fahrt. Zur Messe und zum Hauptbahnhof gilt ein amtlicher Festpreis.</p>{rechner('muc')}''')
       + sec(fernziele('h2', True), '', 'fernziele')
       + sec('''<div class="zwei">
 <div><h2>Abholung mit Namensschild</h2><p>Unser Fahrer steht mit einem Namensschild direkt vor dem Ausgang an der Gepäckausgabe. Sie können Messegäste, Geschäftspartner, Eltern oder Kinder nicht selbst abholen? Rufen Sie uns an. Wir sind in der Nähe des Flughafens und übernehmen das gern.</p></div>
@@ -298,7 +303,7 @@ seite('preise.html', 'Tarife – Taxi Freising', 'Taxitarife Freising: Grundprei
       + sec('''<h2>Feste Preise</h2><p class="lead" style="margin-top:14px">Diese drei Strecken kosten in beide Richtungen immer gleich viel.</p>
 <div class="fest"><div class="bab"><span>Flughafen und Messe</span><b>90 €</b></div><div class="bab"><span>Flughafen und Hauptbahnhof</span><b>96 €</b></div><div class="bab"><span>Messe und Hauptbahnhof</span><b>41 €</b></div></div>
 <p class="klein" style="margin-top:16px">Ab der fünften Person kommen einmalig 10 € dazu.</p>''')
-      + sec(f'<h2>Andere Strecken ausrechnen</h2>{rechner()}<p style="margin-top:22px;color:#445766;font-size:16px;max-width:86ch">Preise für bis zu 4 Personen, einfache Fahrt. Den Festpreis für Ihre genaue Adresse sehen Sie bei der Buchung. Weitere Ziele wie Salzburg oder Augsburg stehen unter <a href="flughafentransfer.html#fernziele">Fernfahrten</a>.</p>')
+      + sec(f'<h2>Andere Strecken ausrechnen</h2>{rechner()}<p style="margin-top:22px;color:#445766;font-size:16px;max-width:86ch">Preise bis zur Ortsmitte, für bis zu 4 Personen, einfache Fahrt. Den Festpreis für Ihre genaue Adresse sehen Sie bei der Buchung. Weitere Ziele wie Salzburg oder Augsburg stehen unter <a href="flughafentransfer.html#fernziele">Fernfahrten</a>.</p>')
       + sec('<h2>Immer inklusive</h2>' + ink('Kindersitze', 'Gepäckservice', '60 Minuten Wartezeit am Flughafen', 'Namensschild bei der Abholung')))
 
 # ── Leistungen ───────────────────────────────────────────────────

@@ -2,7 +2,6 @@
 (() => {
 'use strict';
 const D = {"fs":{"bf":[0.7,2],"wst":[1.6,4],"kli":[1.3,4],"muc":[11.0,15],"t1":[12.9,17],"hbm":[11.8,17],"neu":[14.9,18],"ech":[19.5,19],"moo":[18.2,20],"erd":[25.1,26],"gar":[18.9,21],"ush":[23.7,22],"are":[30.9,25],"mes":[46.7,34],"hbf":[40.0,37],"mar":[39.9,39],"dac":[33.2,30],"lan":[39.5,32]},"bf":{"fs":[1.7,4],"wst":[1.8,3],"kli":[2.1,4],"muc":[10.4,13],"t1":[12.3,16],"hbm":[11.2,15],"neu":[14.3,17],"ech":[18.9,17],"moo":[18.1,19],"erd":[29.5,25],"gar":[18.3,19],"ush":[23.1,20],"are":[30.3,24],"mes":[46.1,32],"hbf":[39.4,35],"mar":[39.3,37],"dac":[32.6,28],"lan":[41.4,30]},"wst":{"fs":[2.3,5],"bf":[1.8,4],"kli":[2.7,6],"muc":[12.0,16],"t1":[13.8,18],"hbm":[12.7,18],"neu":[13.9,19],"ech":[20.4,20],"moo":[19.6,22],"erd":[26.5,27],"gar":[19.8,22],"ush":[24.6,23],"are":[31.8,26],"mes":[47.7,35],"hbf":[40.9,38],"mar":[40.8,40],"dac":[34.1,30],"lan":[43.0,33]},"kli":{"fs":[1.2,3],"bf":[1.8,4],"wst":[2.4,4],"muc":[12.0,16],"t1":[16.3,18],"hbm":[12.7,18],"neu":[15.9,19],"ech":[20.5,20],"moo":[18.5,20],"erd":[25.4,26],"gar":[19.8,22],"ush":[24.6,23],"are":[31.8,27],"mes":[47.7,35],"hbf":[41.0,38],"mar":[40.8,40],"dac":[34.2,31],"lan":[39.8,32]},"muc":{"fs":[12.0,16],"bf":[10.6,13],"wst":[12.1,16],"kli":[12.4,17],"t1":[3.1,5],"hbm":[10.4,14],"neu":[14.0,16],"ech":[18.5,16],"moo":[25.4,24],"erd":[17.8,17],"gar":[17.9,18],"ush":[22.7,20],"are":[29.9,23],"mes":[45.8,32],"hbf":[39.0,35],"mar":[38.9,36],"dac":[32.3,27],"lan":[39.2,31]},"t1":{"fs":[11.9,16],"bf":[10.5,13],"wst":[12.0,16],"kli":[12.3,17],"muc":[0.7,1],"hbm":[10.2,14],"neu":[13.8,16],"ech":[18.4,16],"moo":[25.0,23],"erd":[17.4,16],"gar":[17.8,18],"ush":[22.6,19],"are":[29.8,23],"mes":[45.7,31],"hbf":[38.9,34],"mar":[38.8,36],"dac":[32.1,27],"lan":[38.8,30]},"hbm":{"fs":[12.6,18],"bf":[11.2,15],"wst":[12.7,18],"kli":[13.0,19],"muc":[10.2,13],"t1":[12.7,14],"neu":[8.7,13],"ech":[11.4,18],"moo":[31.5,28],"erd":[15.3,18],"gar":[11.8,15],"ush":[23.6,23],"are":[22.7,23],"mes":[27.5,28],"hbf":[31.9,35],"mar":[31.8,36],"dac":[33.2,30],"lan":[45.3,35]},"neu":{"fs":[15.8,20],"bf":[14.4,17],"wst":[13.9,19],"kli":[16.2,21],"muc":[13.5,15],"t1":[15.3,18],"hbm":[8.7,13],"ech":[7.0,11],"moo":[34.3,28],"erd":[22.1,28],"gar":[10.3,13],"ush":[13.5,19],"are":[18.7,19],"mes":[34.6,28],"hbf":[27.8,31],"mar":[27.7,32],"dac":[24.5,26],"lan":[48.1,36]},"ech":{"fs":[20.8,21],"bf":[19.4,18],"wst":[20.9,20],"kli":[21.2,21],"muc":[18.5,16],"t1":[20.3,18],"hbm":[11.4,18],"neu":[7.0,11],"moo":[39.3,29],"erd":[34.9,31],"gar":[7.9,9],"ush":[8.0,11],"are":[14.4,13],"mes":[30.2,22],"hbf":[23.5,25],"mar":[23.4,27],"dac":[21.9,22],"lan":[53.1,36]},"moo":{"fs":[18.3,20],"bf":[17.7,18],"wst":[19.4,21],"kli":[17.4,18],"muc":[24.6,22],"t1":[23.9,21],"hbm":[31.2,28],"neu":[34.3,28],"ech":[38.9,28],"erd":[31.3,27],"gar":[38.3,30],"ush":[43.0,32],"are":[50.3,35],"mes":[66.1,44],"hbf":[59.4,47],"mar":[59.3,49],"dac":[52.6,39],"lan":[20.4,20]},"erd":{"fs":[24.4,27],"bf":[27.2,25],"wst":[28.8,28],"kli":[23.5,25],"muc":[16.1,17],"t1":[15.4,16],"hbm":[15.3,19],"neu":[22.0,29],"ech":[33.2,30],"moo":[29.4,27],"gar":[26.8,28],"ush":[37.3,34],"are":[29.6,31],"mes":[32.5,26],"hbf":[41.9,37],"mar":[41.0,36],"dac":[46.9,41],"lan":[43.2,34]},"gar":{"fs":[25.4,22],"bf":[23.9,19],"wst":[25.5,21],"kli":[25.8,22],"muc":[23.0,17],"t1":[24.9,20],"hbm":[11.8,15],"neu":[10.3,13],"ech":[8.1,9],"moo":[43.8,30],"erd":[27.6,29],"ush":[11.8,15],"are":[11.5,11],"mes":[27.4,20],"hbf":[20.6,23],"mar":[20.5,25],"dac":[25.3,21],"lan":[57.7,38]},"ush":{"fs":[24.8,24],"bf":[23.4,21],"wst":[24.9,23],"kli":[25.3,24],"muc":[22.5,19],"t1":[24.3,22],"hbm":[23.2,22],"neu":[15.3,19],"ech":[8.0,12],"moo":[43.3,32],"erd":[38.9,34],"gar":[11.8,15],"are":[12.4,14],"mes":[31.8,26],"hbf":[18.0,28],"mar":[18.9,31],"dac":[12.1,18],"lan":[57.1,40]},"are":{"fs":[32.6,28],"bf":[31.2,25],"wst":[32.7,27],"kli":[33.0,28],"muc":[30.3,23],"t1":[32.1,26],"hbm":[22.5,23],"neu":[19.1,19],"ech":[15.4,15],"moo":[51.1,36],"erd":[29.2,31],"gar":[11.6,11],"ush":[11.9,15],"mes":[23.9,20],"hbf":[13.4,21],"mar":[13.3,22],"dac":[18.8,19],"lan":[64.9,44]},"mes":{"fs":[47.7,35],"bf":[46.2,33],"wst":[47.8,35],"kli":[48.1,36],"muc":[45.3,31],"t1":[47.2,33],"hbm":[30.7,27],"neu":[34.2,27],"ech":[30.4,22],"moo":[66.1,44],"erd":[31.6,25],"gar":[26.6,19],"ush":[30.8,25],"are":[24.2,20],"hbf":[12.4,18],"mar":[11.5,17],"dac":[37.7,29],"lan":[80.0,51]},"hbf":{"fs":[40.4,37],"bf":[39.0,34],"wst":[40.5,37],"kli":[40.8,38],"muc":[38.1,33],"t1":[39.9,35],"hbm":[30.3,32],"neu":[26.9,29],"ech":[23.2,24],"moo":[58.9,46],"erd":[42.0,36],"gar":[19.4,21],"ush":[17.1,27],"are":[12.8,19],"mes":[12.1,17],"mar":[2.2,5],"dac":[16.5,23],"lan":[72.7,53]},"mar":{"fs":[41.3,39],"bf":[39.9,36],"wst":[41.4,39],"kli":[41.8,40],"muc":[39.0,35],"t1":[40.8,37],"hbm":[31.2,34],"neu":[27.8,30],"ech":[24.1,26],"moo":[59.8,47],"erd":[40.8,36],"gar":[20.3,22],"ush":[24.6,29],"are":[13.8,21],"mes":[10.9,16],"hbf":[2.3,4],"dac":[18.5,27],"lan":[73.6,55]},"dac":{"fs":[34.6,31],"bf":[33.1,28],"wst":[34.7,31],"kli":[35.0,32],"muc":[32.2,27],"t1":[34.1,29],"hbm":[32.9,30],"neu":[25.0,27],"ech":[20.8,21],"moo":[53.0,40],"erd":[48.6,41],"gar":[25.9,22],"ush":[12.1,18],"are":[18.9,18],"mes":[38.2,29],"hbf":[18.6,27],"mar":[19.5,29],"lan":[66.8,47]},"lan":{"fs":[40.9,32],"bf":[41.3,30],"wst":[42.8,32],"kli":[40.0,30],"muc":[39.1,30],"t1":[38.5,29],"hbm":[45.8,35],"neu":[48.9,36],"ech":[53.5,36],"moo":[20.6,20],"erd":[45.9,34],"gar":[52.9,38],"ush":[57.6,40],"are":[64.9,43],"mes":[80.7,51],"hbf":[74.0,54],"mar":[73.9,56],"dac":[67.2,47]}};
-const WEGE = {"fs":{"neu":38,"are":77.5,"muc":37.5,"moo":50,"erd":66,"hbm":37.5,"mes":116.5,"hbf":99.5},"muc":{"fs":37.5,"hbm":37.5,"neu":38.5,"moo":67.5,"erd":50,"are":76.5,"hbf":96,"mes":90}}; /* Beispielpreise für die Karte, aus tools/preise.json */
 /* Nur die echte Domain spricht mit dem Live-Server. Überall sonst (localhost) antwortet die lokale Vorschau. */
 const API = /^(www\.)?taxifreising\.de$/.test(location.hostname) ? 'https://taxifreising.de/api' : '/api';
 const TEL = '0151 4162 0000';
@@ -29,6 +28,24 @@ const ORTE = [
   ['hbm', 'Hallbergmoos', 'Landkreis Freising', '85399 Hallbergmoos', 0],
   ['neu', 'Neufahrn bei Freising', 'Landkreis Freising', '85375 Neufahrn bei Freising', 0],
   ['ech', 'Eching', 'Landkreis Freising', '85386 Eching', 0],
+  ['all', 'Allershausen', 'Landkreis Freising', '85391 Allershausen', 0],
+  ['att', 'Attenkirchen', 'Landkreis Freising', '85395 Attenkirchen', 0],
+  ['au', 'Au in der Hallertau', 'Landkreis Freising', '84072 Au in der Hallertau', 0],
+  ['fah', 'Fahrenzhausen', 'Landkreis Freising', '85777 Fahrenzhausen', 0],
+  ['gam', 'Gammelsdorf', 'Landkreis Freising', '85408 Gammelsdorf', 0],
+  ['haa', 'Haag an der Amper', 'Landkreis Freising', '85410 Haag an der Amper', 0],
+  ['hoe', 'Hörgertshausen', 'Landkreis Freising', '85413 Hörgertshausen', 0],
+  ['kir', 'Kirchdorf an der Amper', 'Landkreis Freising', '85414 Kirchdorf an der Amper', 0],
+  ['kra', 'Kranzberg', 'Landkreis Freising', '85402 Kranzberg', 0],
+  ['lan2', 'Langenbach', 'Landkreis Freising', '85416 Langenbach', 0],
+  ['mar2', 'Marzling', 'Landkreis Freising', '85417 Marzling', 0],
+  ['mau', 'Mauern', 'Landkreis Freising', '85419 Mauern', 0],
+  ['nan', 'Nandlstadt', 'Landkreis Freising', '85405 Nandlstadt', 0],
+  ['pau', 'Paunzhausen', 'Landkreis Freising', '85307 Paunzhausen', 0],
+  ['rud', 'Rudelzhausen', 'Landkreis Freising', '84104 Rudelzhausen', 0],
+  ['wan', 'Wang', 'Landkreis Freising', '85368 Wang', 0],
+  ['wol', 'Wolfersdorf', 'Landkreis Freising', '85395 Wolfersdorf', 0],
+  ['zol', 'Zolling', 'Landkreis Freising', '85406 Zolling', 0],
   ['moo', 'Moosburg an der Isar', 'Landkreis Freising', '85368 Moosburg an der Isar', 0],
   ['erd', 'Therme Erding', 'Landkreis Erding', 'Therme Erding, Thermenallee 1, 85435 Erding', 1],
   ['gar', 'Garching, Forschungszentrum', 'Landkreis München', 'Garching Forschungszentrum, 85748 Garching', 0],
@@ -312,27 +329,110 @@ if (karte) {
   rechne();
 }
 
-/* ── Preisrechner mit Karte ── */
-const wege = $('#wege');
-if (wege) {
+/* ── Preisrechner mit Landkreiskarte. Daten: karte.js (LK), gebaut aus OpenStreetMap und dem Preissystem ── */
+const land = $('#landkarte');
+if (land && window.LK) {
+  const NS = 'http://www.w3.org/2000/svg', Z = LK.ziele, ziele = id => Z.find(z => z.id === id);
+  const wege = $('#wege'), knoepfe = $$('.way', wege), svg = $('svg', land), ganz = $('#kganz');
   let ab = wege.dataset.ab || 'fs', ziel = ab === 'fs' ? 'muc' : 'fs';
-  const KN = { muc: 'Flughafen', fs: 'Freising', hbm: 'Hallbergmoos', neu: 'Neufahrn', moo: 'Moosburg', erd: 'Therme Erding', are: 'Allianz Arena', hbf: 'München Hbf', mes: 'Messe München' };
-  const male = () => {
-    const l = ab === 'fs' ? ['muc', 'hbm', 'neu', 'moo', 'erd', 'are', 'hbf', 'mes'] : ['fs', 'neu', 'erd', 'moo', 'are', 'hbf', 'mes'];
-    wege.textContent = '';
-    l.forEach(z => {
-      const [km] = D[ab][z], b = document.createElement('button');
-      b.type = 'button'; b.className = 'way' + (z === ziel ? ' on' : ''); b.setAttribute('aria-pressed', z === ziel);
-      [['span', KN[z]], ['i', Math.round(km) + ' km'], ['b', euro(WEGE[ab][z])]].forEach(([t, v]) => { const e = document.createElement(t); e.textContent = v; b.appendChild(e); });
-      b.addEventListener('click', () => { const i = l.indexOf(z); ziel = z; male(); wege.children[i].focus({ preventScroll: true }); });
-      wege.appendChild(b);
+  const neu = (t, a, in_) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); in_.appendChild(e); return e; };
+  /* Zeichnen: Gemeinden, Wasser, Straßen, Flughafen, Strecke, Namen */
+  const gGeb = neu('g', { class: 'geb' }, svg);
+  for (const id in LK.gebiet) neu('path', { d: LK.gebiet[id], 'data-z': id }, gGeb);
+  [['fluss', LK.fluss], ['strasse', LK.strasse], ['bahn1', LK.autobahn], ['bahn2', LK.autobahn], ['rand', LK.rand]].forEach(([c, d]) => neu('path', { class: c, d }, svg));
+  const gFlug = neu('g', { class: 'flug', 'data-z': 'muc' }, svg); neu('path', { class: 'platz', d: LK.platz }, gFlug); neu('path', { class: 'piste', d: LK.bahn }, gFlug);
+  const linieU = neu('path', { class: 'lu', pathLength: 1 }, svg), linie = neu('path', { class: 'li', pathLength: 1 }, svg), gOrt = neu('g', {}, svg);
+  Z.forEach(z => { const g = neu('g', { class: 'ort' + (z.id === 'muc' ? ' air' : ''), 'data-z': z.id }, gOrt); z.g = g; z.p = neu('circle', { cx: z.x, cy: z.y }, g); if (z.id === 'muc') z.i = neu('path', { d: LK.flugzeug, class: 'fz' }, g); z.t = neu('text', {}, g); z.t.textContent = z.kurz; });
+
+  /* Ausschnitt */
+  let v = { x: 0, y: 0, w: 1, h: 1 }, lauf = 0;
+  const px = () => svg.clientWidth || 1;
+  const passend = (x0, y0, x1, y1) => { const q = (svg.clientHeight || 1) / px(); let w = x1 - x0, h = y1 - y0; if (h / w > q) w = h / q; else h = w * q; return { x: (x0 + x1 - w) / 2, y: (y0 + y1 - h) / 2, w, h }; };
+  const heim = () => passend(38, 8, 720, 690), alles = () => passend(38, 8, 720, 985);
+  const zeichne = () => { svg.setAttribute('viewBox', [v.x, v.y, v.w, v.h].map(n => n.toFixed(2)).join(' ')); svg.style.setProperty('--k', (v.w / px()).toFixed(4)); };
+  /* Namen ohne Überschneidung setzen, wichtige zuerst. Was nicht passt, erscheint beim Vergrößern. */
+  const namen = () => {
+    const k = v.w / px(), belegt = [], rang = z => z.id === ziel ? 0 : z.id === ab ? 1 : z.id === 'muc' ? 2 : ['fs', 'moo', 'neu', 'hbm', 'ech'].includes(z.id) ? 3 : ['hoh', 'gam', 'hoe'].includes(z.id) ? 3.5 : 4;
+    const s = Z.slice().sort((a, b) => rang(a) - rang(b)), b1 = z => { const r = (z.id === 'muc' ? 14 : rang(z) < 2 ? 8 : 4) * k; return [z.x - r, z.y - r, z.x + r, z.y + r]; };
+    s.forEach(z => belegt.push(Object.assign(b1(z), { z })));
+    const R = svg.getBoundingClientRect(); $$('button', land).forEach(e => { const q = e.getBoundingClientRect(); if (q.width) belegt.push([v.x + (q.left - R.left) * k, v.y + (q.top - R.top) * k, v.x + (q.right - R.left) * k, v.y + (q.bottom - R.top) * k]); });
+    s.forEach(z => {
+      const stark = rang(z) < 2, gr = (stark ? 17 : z.id === 'muc' ? 15 : px() < 480 ? 12.5 : 14.5) * k, r = b1(z)[2] - z.x;
+      z.t.style.fontSize = gr + 'px';
+      const w = z.t.getComputedTextLength() || z.kurz.length * gr * .5, h = gr, g = 3 * k;
+      const stellen = [['start', z.x + r + g, z.y + h * .34], ['end', z.x - r - g, z.y + h * .34], ['middle', z.x, z.y - r - g], ['middle', z.x, z.y + r + h * .82 + g * .4], ['start', z.x + r * .6 + g, z.y - r * .4 - g], ['end', z.x - r * .6 - g, z.y - r * .4 - g], ['start', z.x + r * .6 + g, z.y + r * .5 + h * .75], ['end', z.x - r * .6 - g, z.y + r * .5 + h * .75]];
+      const an = stellen.find(([a, x, y]) => {
+        const l = a === 'start' ? x : a === 'end' ? x - w : x - w / 2, b = [l - k, y - h * .76, l + w + k, y + h * .2];
+        if (l < v.x + 3 * k || l + w > v.x + v.w - 3 * k || b[1] < v.y || b[3] > v.y + v.h) return false;
+        if (belegt.some(o => o.z !== z && b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false;
+        belegt.push(b); return true;
+      });
+      z.t.style.display = an ? '' : 'none';
+      if (an) { z.t.setAttribute('text-anchor', an[0]); z.t.setAttribute('x', an[1]); z.t.setAttribute('y', an[2]); }
+      z.p.setAttribute('r', (z.id === 'muc' ? 13 : stark ? 7 : 3.2) * k);
+      if (z.i) z.i.setAttribute('transform', `translate(${z.x - 9 * k} ${z.y - 9 * k}) scale(${18 * k / 256})`);
     });
-    $$('.map [data-w]').forEach(p => p.classList.toggle('on', p.dataset.w === ab + '-' + ziel));
-    $$('.map [data-o]').forEach(g => { g.classList.toggle('on', g.dataset.o === ab || g.dataset.o === ziel); g.classList.toggle('org', g.dataset.o === ab); });
   };
-  wahl('#ab', v => { ab = v; if (ziel === ab || (ab === 'muc' && ziel === 'hbm')) ziel = ab === 'fs' ? 'muc' : 'fs'; male(); });
+  const fertig = () => { ganz.hidden = Math.abs(v.w - heim().w) < 2 && Math.abs(v.y - heim().y) < 2 && Math.abs(v.x - heim().x) < 2; namen(); };
+  const grenzen = n => { const m = alles(), w = Math.max(110, Math.min(m.w * 1.15, n.w)), h = w * n.h / n.w, cx = Math.max(38, Math.min(720, n.x + n.w / 2)), cy = Math.max(8, Math.min(985, n.y + n.h / 2)); return { x: cx - w / 2, y: cy - h / 2, w, h }; };
+  const fahrt = (n, sofort) => {
+    const a = Object.assign({}, v), nr = ++lauf; n = grenzen(n);
+    if (sofort || matchMedia('(prefers-reduced-motion:reduce)').matches) { v = n; zeichne(); fertig(); return; }
+    let t0 = 0; const schritt = t => {
+      if (nr !== lauf) return; t0 = t0 || t; const p = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - p, 3);
+      for (const q in v) v[q] = a[q] + (n[q] - a[q]) * e;
+      zeichne(); if (p < 1) requestAnimationFrame(schritt); else fertig();
+    }; requestAnimationFrame(schritt);
+  };
+  const zoom = (f, cx, cy, sofort) => { const x = cx == null ? v.x + v.w / 2 : cx, y = cy == null ? v.y + v.h / 2 : cy; fahrt({ x: x - (x - v.x) * f, y: y - (y - v.y) * f, w: v.w * f, h: v.h * f }, sofort); };
+
+  /* Auswahl */
+  const inSicht = z => z.x > v.x + v.w * .04 && z.x < v.x + v.w * .96 && z.y > v.y + v.h * .04 && z.y < v.y + v.h * .96;
+  const male = bewege => {
+    const w = LK.preis[ab][ziel], d = LK.wege[ab + '-' + ziel], von = ziele(ab), nach = ziele(ziel);
+    knoepfe.forEach(b => {
+      const z = b.dataset.z, an = z === ziel, p = LK.preis[ab][z];
+      b.parentNode.hidden = !p; b.parentNode.classList.toggle('da', an); b.classList.toggle('on', an); b.setAttribute('aria-pressed', an);
+      if (p) { text($('i', b), Math.round(p[1]) + ' km'); text($('b', b), euro(p[0])); }
+    });
+    const li = $('.way.on', wege); if (li && wege.scrollHeight > wege.clientHeight + 4) { const o = li.parentNode.offsetTop - wege.offsetTop; if (o < wege.scrollTop || o + li.offsetHeight > wege.scrollTop + wege.clientHeight) wege.scrollTop = o - wege.clientHeight / 2 + 24; }
+    [linieU, linie].forEach(e => { e.setAttribute('d', d); e.style.animation = 'none'; e.getBoundingClientRect(); e.style.animation = ''; });
+    $$('[data-z]', svg).forEach(e => { e.classList.toggle('on', e.dataset.z === ziel); e.classList.toggle('org', e.dataset.z === ab); });
+    gOrt.appendChild(von.g); gOrt.appendChild(nach.g);
+    text($('#kw'), von.name + ' nach ' + nach.name); text($('#kk'), streckentext({ km: w[1], min: w[2] })); text($('#kp'), euro(w[0]));
+    if (!bewege) return;
+    if (!nach.lk && ziel !== 'muc') fahrt(alles()); else if (inSicht(von) && inSicht(nach)) { lauf++; fertig(); } else fahrt(heim());
+  };
+  const waehle = id => { if (!LK.preis[ab][id] || id === ziel) return; ziel = id; male(true); };
+  knoepfe.forEach(b => b.addEventListener('click', () => waehle(b.dataset.z)));
+  wahl('#ab', n => { if (n === ab) return; const alt = ab; ab = n; if (ziel === ab) ziel = alt; male(true); });
+  const mehr = $('#wegemehr'); mehr.addEventListener('click', () => { wege.classList.add('alle'); mehr.hidden = true; const e = $('[data-mehr] .way', wege); if (e) e.focus({ preventScroll: true }); });
   $('#wegbuchen').addEventListener('click', e => fahre(e, ab === 'fs' ? 'fsx' : ab, ziel === 'fs' ? 'fsx' : ziel));
-  male();
+
+  /* Bedienung: Maus ziehen, zwei Finger auf dem Telefon, Knöpfe. Ein Finger scrollt weiter die Seite. */
+  const finger = new Map(); let start = null, gezogen = false;
+  const punkt = (x, y) => { const r = svg.getBoundingClientRect(); return [v.x + (x - r.left) / r.width * v.w, v.y + (y - r.top) / r.height * v.h]; };
+  const griff = () => { const p = [...finger.values()], a = p[0], b = p[1] || a; start = { v: Object.assign({}, v), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; };
+  svg.addEventListener('pointerdown', e => { if (e.button) return; if (!finger.size) gezogen = false; finger.set(e.pointerId, [e.clientX, e.clientY]); lauf++; griff(); });
+  svg.addEventListener('pointermove', e => {
+    if (!finger.has(e.pointerId) || !start) return; finger.set(e.pointerId, [e.clientX, e.clientY]);
+    if (e.pointerType === 'touch' && finger.size < 2) return;
+    const p = [...finger.values()], a = p[0], b = p[1] || a, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (!gezogen && Math.hypot(m[0] - start.m[0], m[1] - start.m[1]) < 6 && Math.abs(d - start.d) < 6) return;
+    if (!gezogen) { gezogen = true; svg.classList.add('zieht'); try { svg.setPointerCapture(e.pointerId); } catch (x) { /* nicht nötig */ } }
+    const f = start.d > 10 && d > 10 ? start.d / d : 1, r = svg.getBoundingClientRect(), s = start.v, mx = s.x + (start.m[0] - r.left) / r.width * s.w, my = s.y + (start.m[1] - r.top) / r.height * s.h;
+    const w = s.w * f, h = s.h * f; v = grenzen({ x: mx - (m[0] - r.left) / r.width * w, y: my - (m[1] - r.top) / r.height * h, w, h }); zeichne();
+  });
+  const los = e => { if (!finger.delete(e.pointerId)) return; if (finger.size) griff(); else { start = null; svg.classList.remove('zieht'); if (gezogen) fertig(); } };
+  svg.addEventListener('pointerup', los); svg.addEventListener('pointercancel', los); svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !gezogen) los(e); });
+  svg.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  svg.addEventListener('click', e => { if (gezogen) { gezogen = false; return; } const t = e.target.closest('[data-z]'); if (t) waehle(t.dataset.z); });
+  svg.addEventListener('dblclick', e => { const [x, y] = punkt(e.clientX, e.clientY); zoom(.6, x, y); });
+  svg.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const [x, y] = punkt(e.clientX, e.clientY); zoom(Math.exp(Math.max(-40, Math.min(40, e.deltaY)) * .012), x, y, true); }, { passive: false });
+  $('#kplus').addEventListener('click', () => zoom(.62)); $('#kminus').addEventListener('click', () => zoom(1.6)); ganz.addEventListener('click', () => fahrt(heim()));
+  let breite = 0; new ResizeObserver(() => { if (px() === breite) return; breite = px(); fahrt(!ziele(ziel).lk && ziel !== 'muc' ? alles() : heim(), true); }).observe(svg);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => namen());
+  fahrt(heim(), true); male(false); fertig();
 }
 
 /* ── Fernziele suchen ── */

@@ -22,7 +22,23 @@ html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 .fertig{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;padding:6px 0}.fertig>div{flex:1 1 320px;display:grid;gap:8px}
 #karte{scroll-margin-top:92px}
 .dt+.lang{margin-top:16px;font-size:16px;color:#445766}
-.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;margin-top:36px}.duo .plan{background:#E3EBEF;border-radius:14px;padding:8px;display:grid;align-items:center}.duo .liste,#wege{display:flex;flex-direction:column;gap:8px}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;margin-top:36px}.duo .liste{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* Landkreiskarte: --k = Karteneinheiten je Pixel, damit Linien und Schrift beim Vergrößern gleich groß bleiben */
+.plan{position:relative;background:#DDE6EB;border-radius:14px;overflow:hidden;height:660px}
+.map{--k:1;display:block;width:100%;height:100%;touch-action:pan-x pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.map.zieht{cursor:grabbing}
+.map path{stroke-linejoin:round;stroke-linecap:round;fill:none}.map [data-z]{cursor:pointer}
+.geb path{fill:#F6F9FA;stroke:#C3D0D8;stroke-width:calc(var(--k)*1px);transition:fill .18s}.geb path.org{fill:#E6EDF1}.geb path.on,.geb path.on:hover{fill:#FFE27A}
+.map .fluss{stroke:#A9CBE0;stroke-width:calc(var(--k)*2.5px);pointer-events:none}.map .strasse{stroke:#D3DCE2;stroke-width:calc(var(--k)*1.6px);pointer-events:none}.map .bahn1{stroke:#9FB0BB;stroke-width:calc(var(--k)*4.5px);pointer-events:none}.map .bahn2{stroke:#fff;stroke-width:calc(var(--k)*1.4px);pointer-events:none}.map .rand{stroke:#5F7688;stroke-width:calc(var(--k)*2px);pointer-events:none}
+.map .platz{fill:#C9D8E1;stroke:#5F7688;stroke-width:calc(var(--k)*1.2px);transition:fill .18s}.map .piste{stroke:#122B40;stroke-width:calc(var(--k)*3px)}.flug.on .platz{fill:#FFE27A}
+.map .lu,.map .li{stroke-dasharray:1;animation:draw .9s cubic-bezier(.5,0,.2,1);pointer-events:none}.map .lu{stroke:#122B40;stroke-width:calc(var(--k)*9px)}.map .li{stroke:#FFCC00;stroke-width:calc(var(--k)*5px)}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ort circle{fill:#122B40}.ort.on circle,.ort.org circle{fill:#FFCC00;stroke:#122B40;stroke-width:calc(var(--k)*3px)}.ort.org:not(.on) circle{fill:#fff}.map .air .fz{fill:#fff}.map .air.on .fz,.map .air.org .fz{fill:#122B40}
+.map text{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:600;fill:#122B40;paint-order:stroke;stroke:#F6F9FA;stroke-width:calc(var(--k)*3.5px);stroke-linejoin:round}.ort.on text,.ort.org text,.air text{font-weight:700}
+@media (hover:hover){.geb path:hover{fill:#FFF1B8}.flug:hover .platz{fill:#FFF1B8}}
+.kz2{position:absolute;right:12px;bottom:12px;display:flex;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1.5px #B4C2CB}.kz2 button{width:44px;height:44px;border:0;background:#fff;color:#122B40;display:grid;place-items:center}.kz2 button+button{border-left:1.5px solid #D3DDE3}.kz2 button:hover,.kganz:hover{background:#FFF1B8}
+.kganz{position:absolute;left:12px;top:12px;min-height:44px;padding:0 16px;border:1.5px solid #B4C2CB;border-radius:10px;background:#fff;color:#122B40;font-weight:600}
+.osm{position:absolute;left:10px;bottom:6px;font-size:12px;color:#445766;pointer-events:none}
+.erg{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-radius:10px;padding:16px 20px;min-height:86px}.erg b{display:block;font-size:19px;line-height:1.25}.erg span{color:#445766;font-size:16px}.erg strong{font:700 38px/1 "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap}
+#wege{list-style:none;margin:4px 0 0;padding:0 10px 0 0;display:grid;gap:8px;position:relative;height:410px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#9FB0BB transparent}#wege .way{min-height:48px;font-size:20px!important}#wege .way.on,#wege .way:hover{transform:none}#wege .way:not(.on):hover{background:#FFD940}#wege .way:focus-visible{outline-offset:-4px}#wegemehr{display:none}
 .far{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .fkopf{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}.fkopf .f{flex:0 1 380px}
 .pan{padding:48px 52px 50px;display:flex;flex-direction:column;gap:22px}
@@ -55,3 +71,5 @@ html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 
 .dt>.klein{grid-column:1/-1;margin:0}
 .gesamt{background:#fff;border:1px solid #D9E1E6;border-left:6px solid #FFCC00;border-radius:10px;padding:16px 20px;margin-bottom:18px;max-width:640px}.gesamt b{display:block;font:700 40px/1.1 'Barlow Semi Condensed',sans-serif}.gesamt b:empty{display:none}.gesamt span{color:#445766}
+@media (max-width:860px){.plan{height:auto;aspect-ratio:10/11;max-height:680px;width:100%}.duo{gap:16px!important}#wege{height:auto;overflow:visible;padding:0}#wege:not(.alle) [data-mehr]:not(.da){display:none}#wegemehr:not([hidden]){display:inline-flex}}
+@media (max-width:640px){.erg{padding:14px 16px}.erg b{font-size:18px}.erg strong{font-size:32px}}

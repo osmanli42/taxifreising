@@ -2,7 +2,6 @@
 (() => {
 'use strict';
 const D = @D@;
-const WEGE = @WEGE@; /* Beispielpreise für die Karte, aus tools/preise.json */
 /* Nur die echte Domain spricht mit dem Live-Server. Überall sonst (localhost) antwortet die lokale Vorschau. */
 const API = /^(www\.)?taxifreising\.de$/.test(location.hostname) ? 'https://taxifreising.de/api' : '/api';
 const TEL = '0151 4162 0000';
@@ -29,6 +28,7 @@ const ORTE = [
   ['hbm', 'Hallbergmoos', 'Landkreis Freising', '85399 Hallbergmoos', 0],
   ['neu', 'Neufahrn bei Freising', 'Landkreis Freising', '85375 Neufahrn bei Freising', 0],
   ['ech', 'Eching', 'Landkreis Freising', '85386 Eching', 0],
+@GEMEINDEN@
   ['moo', 'Moosburg an der Isar', 'Landkreis Freising', '85368 Moosburg an der Isar', 0],
   ['erd', 'Therme Erding', 'Landkreis Erding', 'Therme Erding, Thermenallee 1, 85435 Erding', 1],
   ['gar', 'Garching, Forschungszentrum', 'Landkreis München', 'Garching Forschungszentrum, 85748 Garching', 0],
@@ -312,27 +312,110 @@ if (karte) {
   rechne();
 }
 
-/* ── Preisrechner mit Karte ── */
-const wege = $('#wege');
-if (wege) {
+/* ── Preisrechner mit Landkreiskarte. Daten: karte.js (LK), gebaut aus OpenStreetMap und dem Preissystem ── */
+const land = $('#landkarte');
+if (land && window.LK) {
+  const NS = 'http://www.w3.org/2000/svg', Z = LK.ziele, ziele = id => Z.find(z => z.id === id);
+  const wege = $('#wege'), knoepfe = $$('.way', wege), svg = $('svg', land), ganz = $('#kganz');
   let ab = wege.dataset.ab || 'fs', ziel = ab === 'fs' ? 'muc' : 'fs';
-  const KN = { muc: 'Flughafen', fs: 'Freising', hbm: 'Hallbergmoos', neu: 'Neufahrn', moo: 'Moosburg', erd: 'Therme Erding', are: 'Allianz Arena', hbf: 'München Hbf', mes: 'Messe München' };
-  const male = () => {
-    const l = ab === 'fs' ? ['muc', 'hbm', 'neu', 'moo', 'erd', 'are', 'hbf', 'mes'] : ['fs', 'neu', 'erd', 'moo', 'are', 'hbf', 'mes'];
-    wege.textContent = '';
-    l.forEach(z => {
-      const [km] = D[ab][z], b = document.createElement('button');
-      b.type = 'button'; b.className = 'way' + (z === ziel ? ' on' : ''); b.setAttribute('aria-pressed', z === ziel);
-      [['span', KN[z]], ['i', Math.round(km) + ' km'], ['b', euro(WEGE[ab][z])]].forEach(([t, v]) => { const e = document.createElement(t); e.textContent = v; b.appendChild(e); });
-      b.addEventListener('click', () => { const i = l.indexOf(z); ziel = z; male(); wege.children[i].focus({ preventScroll: true }); });
-      wege.appendChild(b);
+  const neu = (t, a, in_) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); in_.appendChild(e); return e; };
+  /* Zeichnen: Gemeinden, Wasser, Straßen, Flughafen, Strecke, Namen */
+  const gGeb = neu('g', { class: 'geb' }, svg);
+  for (const id in LK.gebiet) neu('path', { d: LK.gebiet[id], 'data-z': id }, gGeb);
+  [['fluss', LK.fluss], ['strasse', LK.strasse], ['bahn1', LK.autobahn], ['bahn2', LK.autobahn], ['rand', LK.rand]].forEach(([c, d]) => neu('path', { class: c, d }, svg));
+  const gFlug = neu('g', { class: 'flug', 'data-z': 'muc' }, svg); neu('path', { class: 'platz', d: LK.platz }, gFlug); neu('path', { class: 'piste', d: LK.bahn }, gFlug);
+  const linieU = neu('path', { class: 'lu', pathLength: 1 }, svg), linie = neu('path', { class: 'li', pathLength: 1 }, svg), gOrt = neu('g', {}, svg);
+  Z.forEach(z => { const g = neu('g', { class: 'ort' + (z.id === 'muc' ? ' air' : ''), 'data-z': z.id }, gOrt); z.g = g; z.p = neu('circle', { cx: z.x, cy: z.y }, g); if (z.id === 'muc') z.i = neu('path', { d: LK.flugzeug, class: 'fz' }, g); z.t = neu('text', {}, g); z.t.textContent = z.kurz; });
+
+  /* Ausschnitt */
+  let v = { x: 0, y: 0, w: 1, h: 1 }, lauf = 0;
+  const px = () => svg.clientWidth || 1;
+  const passend = (x0, y0, x1, y1) => { const q = (svg.clientHeight || 1) / px(); let w = x1 - x0, h = y1 - y0; if (h / w > q) w = h / q; else h = w * q; return { x: (x0 + x1 - w) / 2, y: (y0 + y1 - h) / 2, w, h }; };
+  const heim = () => passend(38, 8, 720, 690), alles = () => passend(38, 8, 720, 985);
+  const zeichne = () => { svg.setAttribute('viewBox', [v.x, v.y, v.w, v.h].map(n => n.toFixed(2)).join(' ')); svg.style.setProperty('--k', (v.w / px()).toFixed(4)); };
+  /* Namen ohne Überschneidung setzen, wichtige zuerst. Was nicht passt, erscheint beim Vergrößern. */
+  const namen = () => {
+    const k = v.w / px(), belegt = [], rang = z => z.id === ziel ? 0 : z.id === ab ? 1 : z.id === 'muc' ? 2 : ['fs', 'moo', 'neu', 'hbm', 'ech'].includes(z.id) ? 3 : ['hoh', 'gam', 'hoe'].includes(z.id) ? 3.5 : 4;
+    const s = Z.slice().sort((a, b) => rang(a) - rang(b)), b1 = z => { const r = (z.id === 'muc' ? 14 : rang(z) < 2 ? 8 : 4) * k; return [z.x - r, z.y - r, z.x + r, z.y + r]; };
+    s.forEach(z => belegt.push(Object.assign(b1(z), { z })));
+    const R = svg.getBoundingClientRect(); $$('button', land).forEach(e => { const q = e.getBoundingClientRect(); if (q.width) belegt.push([v.x + (q.left - R.left) * k, v.y + (q.top - R.top) * k, v.x + (q.right - R.left) * k, v.y + (q.bottom - R.top) * k]); });
+    s.forEach(z => {
+      const stark = rang(z) < 2, gr = (stark ? 17 : z.id === 'muc' ? 15 : px() < 480 ? 12.5 : 14.5) * k, r = b1(z)[2] - z.x;
+      z.t.style.fontSize = gr + 'px';
+      const w = z.t.getComputedTextLength() || z.kurz.length * gr * .5, h = gr, g = 3 * k;
+      const stellen = [['start', z.x + r + g, z.y + h * .34], ['end', z.x - r - g, z.y + h * .34], ['middle', z.x, z.y - r - g], ['middle', z.x, z.y + r + h * .82 + g * .4], ['start', z.x + r * .6 + g, z.y - r * .4 - g], ['end', z.x - r * .6 - g, z.y - r * .4 - g], ['start', z.x + r * .6 + g, z.y + r * .5 + h * .75], ['end', z.x - r * .6 - g, z.y + r * .5 + h * .75]];
+      const an = stellen.find(([a, x, y]) => {
+        const l = a === 'start' ? x : a === 'end' ? x - w : x - w / 2, b = [l - k, y - h * .76, l + w + k, y + h * .2];
+        if (l < v.x + 3 * k || l + w > v.x + v.w - 3 * k || b[1] < v.y || b[3] > v.y + v.h) return false;
+        if (belegt.some(o => o.z !== z && b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false;
+        belegt.push(b); return true;
+      });
+      z.t.style.display = an ? '' : 'none';
+      if (an) { z.t.setAttribute('text-anchor', an[0]); z.t.setAttribute('x', an[1]); z.t.setAttribute('y', an[2]); }
+      z.p.setAttribute('r', (z.id === 'muc' ? 13 : stark ? 7 : 3.2) * k);
+      if (z.i) z.i.setAttribute('transform', `translate(${z.x - 9 * k} ${z.y - 9 * k}) scale(${18 * k / 256})`);
     });
-    $$('.map [data-w]').forEach(p => p.classList.toggle('on', p.dataset.w === ab + '-' + ziel));
-    $$('.map [data-o]').forEach(g => { g.classList.toggle('on', g.dataset.o === ab || g.dataset.o === ziel); g.classList.toggle('org', g.dataset.o === ab); });
   };
-  wahl('#ab', v => { ab = v; if (ziel === ab || (ab === 'muc' && ziel === 'hbm')) ziel = ab === 'fs' ? 'muc' : 'fs'; male(); });
+  const fertig = () => { ganz.hidden = Math.abs(v.w - heim().w) < 2 && Math.abs(v.y - heim().y) < 2 && Math.abs(v.x - heim().x) < 2; namen(); };
+  const grenzen = n => { const m = alles(), w = Math.max(110, Math.min(m.w * 1.15, n.w)), h = w * n.h / n.w, cx = Math.max(38, Math.min(720, n.x + n.w / 2)), cy = Math.max(8, Math.min(985, n.y + n.h / 2)); return { x: cx - w / 2, y: cy - h / 2, w, h }; };
+  const fahrt = (n, sofort) => {
+    const a = Object.assign({}, v), nr = ++lauf; n = grenzen(n);
+    if (sofort || matchMedia('(prefers-reduced-motion:reduce)').matches) { v = n; zeichne(); fertig(); return; }
+    let t0 = 0; const schritt = t => {
+      if (nr !== lauf) return; t0 = t0 || t; const p = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - p, 3);
+      for (const q in v) v[q] = a[q] + (n[q] - a[q]) * e;
+      zeichne(); if (p < 1) requestAnimationFrame(schritt); else fertig();
+    }; requestAnimationFrame(schritt);
+  };
+  const zoom = (f, cx, cy, sofort) => { const x = cx == null ? v.x + v.w / 2 : cx, y = cy == null ? v.y + v.h / 2 : cy; fahrt({ x: x - (x - v.x) * f, y: y - (y - v.y) * f, w: v.w * f, h: v.h * f }, sofort); };
+
+  /* Auswahl */
+  const inSicht = z => z.x > v.x + v.w * .04 && z.x < v.x + v.w * .96 && z.y > v.y + v.h * .04 && z.y < v.y + v.h * .96;
+  const male = bewege => {
+    const w = LK.preis[ab][ziel], d = LK.wege[ab + '-' + ziel], von = ziele(ab), nach = ziele(ziel);
+    knoepfe.forEach(b => {
+      const z = b.dataset.z, an = z === ziel, p = LK.preis[ab][z];
+      b.parentNode.hidden = !p; b.parentNode.classList.toggle('da', an); b.classList.toggle('on', an); b.setAttribute('aria-pressed', an);
+      if (p) { text($('i', b), Math.round(p[1]) + ' km'); text($('b', b), euro(p[0])); }
+    });
+    const li = $('.way.on', wege); if (li && wege.scrollHeight > wege.clientHeight + 4) { const o = li.parentNode.offsetTop - wege.offsetTop; if (o < wege.scrollTop || o + li.offsetHeight > wege.scrollTop + wege.clientHeight) wege.scrollTop = o - wege.clientHeight / 2 + 24; }
+    [linieU, linie].forEach(e => { e.setAttribute('d', d); e.style.animation = 'none'; e.getBoundingClientRect(); e.style.animation = ''; });
+    $$('[data-z]', svg).forEach(e => { e.classList.toggle('on', e.dataset.z === ziel); e.classList.toggle('org', e.dataset.z === ab); });
+    gOrt.appendChild(von.g); gOrt.appendChild(nach.g);
+    text($('#kw'), von.name + ' nach ' + nach.name); text($('#kk'), streckentext({ km: w[1], min: w[2] })); text($('#kp'), euro(w[0]));
+    if (!bewege) return;
+    if (!nach.lk && ziel !== 'muc') fahrt(alles()); else if (inSicht(von) && inSicht(nach)) { lauf++; fertig(); } else fahrt(heim());
+  };
+  const waehle = id => { if (!LK.preis[ab][id] || id === ziel) return; ziel = id; male(true); };
+  knoepfe.forEach(b => b.addEventListener('click', () => waehle(b.dataset.z)));
+  wahl('#ab', n => { if (n === ab) return; const alt = ab; ab = n; if (ziel === ab) ziel = alt; male(true); });
+  const mehr = $('#wegemehr'); mehr.addEventListener('click', () => { wege.classList.add('alle'); mehr.hidden = true; const e = $('[data-mehr] .way', wege); if (e) e.focus({ preventScroll: true }); });
   $('#wegbuchen').addEventListener('click', e => fahre(e, ab === 'fs' ? 'fsx' : ab, ziel === 'fs' ? 'fsx' : ziel));
-  male();
+
+  /* Bedienung: Maus ziehen, zwei Finger auf dem Telefon, Knöpfe. Ein Finger scrollt weiter die Seite. */
+  const finger = new Map(); let start = null, gezogen = false;
+  const punkt = (x, y) => { const r = svg.getBoundingClientRect(); return [v.x + (x - r.left) / r.width * v.w, v.y + (y - r.top) / r.height * v.h]; };
+  const griff = () => { const p = [...finger.values()], a = p[0], b = p[1] || a; start = { v: Object.assign({}, v), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; };
+  svg.addEventListener('pointerdown', e => { if (e.button) return; if (!finger.size) gezogen = false; finger.set(e.pointerId, [e.clientX, e.clientY]); lauf++; griff(); });
+  svg.addEventListener('pointermove', e => {
+    if (!finger.has(e.pointerId) || !start) return; finger.set(e.pointerId, [e.clientX, e.clientY]);
+    if (e.pointerType === 'touch' && finger.size < 2) return;
+    const p = [...finger.values()], a = p[0], b = p[1] || a, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (!gezogen && Math.hypot(m[0] - start.m[0], m[1] - start.m[1]) < 6 && Math.abs(d - start.d) < 6) return;
+    if (!gezogen) { gezogen = true; svg.classList.add('zieht'); try { svg.setPointerCapture(e.pointerId); } catch (x) { /* nicht nötig */ } }
+    const f = start.d > 10 && d > 10 ? start.d / d : 1, r = svg.getBoundingClientRect(), s = start.v, mx = s.x + (start.m[0] - r.left) / r.width * s.w, my = s.y + (start.m[1] - r.top) / r.height * s.h;
+    const w = s.w * f, h = s.h * f; v = grenzen({ x: mx - (m[0] - r.left) / r.width * w, y: my - (m[1] - r.top) / r.height * h, w, h }); zeichne();
+  });
+  const los = e => { if (!finger.delete(e.pointerId)) return; if (finger.size) griff(); else { start = null; svg.classList.remove('zieht'); if (gezogen) fertig(); } };
+  svg.addEventListener('pointerup', los); svg.addEventListener('pointercancel', los); svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !gezogen) los(e); });
+  svg.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  svg.addEventListener('click', e => { if (gezogen) { gezogen = false; return; } const t = e.target.closest('[data-z]'); if (t) waehle(t.dataset.z); });
+  svg.addEventListener('dblclick', e => { const [x, y] = punkt(e.clientX, e.clientY); zoom(.6, x, y); });
+  svg.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const [x, y] = punkt(e.clientX, e.clientY); zoom(Math.exp(Math.max(-40, Math.min(40, e.deltaY)) * .012), x, y, true); }, { passive: false });
+  $('#kplus').addEventListener('click', () => zoom(.62)); $('#kminus').addEventListener('click', () => zoom(1.6)); ganz.addEventListener('click', () => fahrt(heim()));
+  let breite = 0; new ResizeObserver(() => { if (px() === breite) return; breite = px(); fahrt(!ziele(ziel).lk && ziel !== 'muc' ? alles() : heim(), true); }).observe(svg);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => namen());
+  fahrt(heim(), true); male(false); fertig();
 }
 
 /* ── Fernziele suchen ── */
