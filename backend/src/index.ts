@@ -4,6 +4,9 @@ import dotenv from 'dotenv';
 import crypto from 'crypto';
 import { initializeDatabase, query, run } from './db';
 import inquiriesRouter from './routes/inquiries';
+import mapsRouter from './routes/maps';
+import priceQuoteRouter from './routes/priceQuote';
+import bookRouter from './routes/book';
 
 dotenv.config();
 
@@ -69,6 +72,9 @@ app.get('/admin/quote/:token', (req, res) => {
 });
 
 app.use('/api/inquiries', inquiriesRouter);
+app.use('/api/maps', mapsRouter);
+app.use('/api/price-quote', priceQuoteRouter);
+app.use('/api/book', bookRouter);
 
 app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
   console.error(err.stack);

@@ -1,329 +1,152 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taxi Freising – 24/7 Taxiservice & Flughafentransfer München</title>
-  <meta name="description" content="Taxi Freising – Ihr zuverlässiger Transfer-Service zum/vom Flughafen München. 24/7 erreichbar. Festpreise. Tel: 0151 4162 0000">
-  <link rel="stylesheet" href="styles.css?v=20260418">
-  <script src="cookie.js?v=20260418"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxi Freising – 24/7 Taxiservice &amp; Flughafentransfer München</title>
+<meta name="description" content="Taxi Freising: Ihr zuverlässiger Transfer-Service zum/vom Flughafen München. 24/7 erreichbar. Festpreise. Tel: 0151 4162 0000">
+<link rel="canonical" href="https://taxifreising.de/">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Taxi Freising"><meta property="og:title" content="Taxi Freising – 24/7 Taxiservice &amp; Flughafentransfer München"><meta property="og:description" content="Taxi Freising: Ihr zuverlässiger Transfer-Service zum/vom Flughafen München. 24/7 erreichbar. Festpreise. Tel: 0151 4162 0000"><meta property="og:url" content="https://taxifreising.de/"><meta property="og:image" content="https://taxifreising.de/images/teilen.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/fahrt.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="styles.css?v=041b8ddc">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TaxiService", "@id": "https://taxifreising.de/#taxi", "name": "Taxi Freising", "legalName": "N & N Taxi GbR", "url": "https://taxifreising.de/", "logo": "https://taxifreising.de/images/logo.png", "image": "https://taxifreising.de/images/teilen.jpg", "telephone": "+4915141620000", "email": "osman@taxifreising.de", "address": {"@type": "PostalAddress", "streetAddress": "Eisvogelweg 2", "postalCode": "85356", "addressLocality": "Freising", "addressCountry": "DE"}, "areaServed": ["Freising", "Flughafen München", "Landkreis Freising", "Landkreis Erding", "München"], "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}}</script>
 </head>
 <body>
-
-<!-- HEADER -->
-<header class="site-header">
-  <div class="header-inner">
-    <a href="index.html" class="logo-link">
-      <img src="images/logo.png" alt="Taxi Freising" class="logo-img">
-    </a>
-    <nav class="main-nav">
-      <ul>
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-        <li><a href="#vorteile">Vorteile</a></li>
-        <li><a href="leistungen.html">Leistungen</a></li>
-        <li><a href="preise.html">Tarife</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-      </ul>
-    </nav>
-    <div class="header-cta">
-      <div class="header-divider"></div>
-      <a href="anfrage.html" class="btn-book-header">
-        <span>🚖</span> Jetzt buchen
-      </a>
-    </div>
-    <button class="mobile-toggle" onclick="document.querySelector('.main-nav').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg">
-    <img src="images/hero.jpg" alt="Taxi Freising – Marienplatz mit Rathaus und Dom" class="hero-img" onerror="this.parentElement.style.background='#1a1a1a'">
-    <div class="hero-overlay"></div>
-  </div>
-  <div class="hero-content">
-    <a href="tel:+4915141620000" class="hero-phone">📞 0151 4162 0000</a>
-    <p class="hero-welcome">Willkommen bei Taxi Freising</p>
-    <h1 class="hero-title">BUCHEN SIE <span class="accent">TAXI</span><br>FÜR IHRE FAHRT</h1>
-    <p class="hero-subtitle">Erleben Sie nahtlosen, zuverlässigen Transport – wohin Sie auch möchten.<br>Schnell, pünktlich und komfortabel.</p>
-    <div class="hero-buttons">
-      <a href="anfrage.html" class="btn-yellow">Jetzt anfragen <span>→</span></a>
-      <a href="leistungen.html" class="btn-white">Mehr erfahren <span>→</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- BOOKING CARD -->
-<div class="booking-wrapper">
-  <div class="booking-card">
-    <h2 class="booking-title">Fahrt anfragen</h2>
-    <form class="booking-form" id="quickBookForm">
-      <div class="booking-row">
-        <div class="booking-field">
-          <label>Abholort</label>
-          <div class="field-input">
-            <input type="text" id="qb-abholort" placeholder="z.B. Freising Bahnhof" autocomplete="off">
-            <span class="field-icon">📍</span>
-          </div>
-        </div>
-        <div class="booking-field">
-          <label>Zielort</label>
-          <div class="field-input">
-            <input type="text" id="qb-zielort" placeholder="z.B. Flughafen München" autocomplete="off">
-            <span class="field-icon">🎯</span>
-          </div>
-        </div>
-      </div>
-      <div class="booking-row">
-        <div class="booking-field">
-          <label>Datum & Uhrzeit</label>
-          <div class="field-input">
-            <input type="datetime-local" id="qb-datetime">
-            <span class="field-icon">📅</span>
-          </div>
-        </div>
-        <div class="booking-field small">
-          <label>Fahrgäste</label>
-          <div class="field-input">
-            <input type="number" id="qb-passengers" min="1" max="8" value="1">
-            <span class="field-icon">👤</span>
-          </div>
-        </div>
-        <div class="booking-field">
-          <button type="submit" class="btn-book-now">Jetzt anfragen</button>
-        </div>
-      </div>
-    </form>
-  </div>
+<!-- Erzeugt mit tools/build.py, Änderungen bitte dort -->
+<div class="tf" id="top">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="nav"><div class="wrap">
+<a href="#top" aria-label="Taxi Freising, Startseite" style="display:block;flex:none"><img src="images/logo.webp" alt="Freising Taxi Logo" width="163" height="200" style="height:62px;width:auto"></a>
+<nav id="menue" aria-label="Hauptnavigation"><a href="flughafentransfer.html">Flughafentransfer</a><a href="preise.html">Tarife</a><a href="fuhrpark.html">Fahrzeuge</a><a href="leistungen.html">Leistungen</a><a href="kontakt.html">Kontakt</a></nav>
+<a class="btn o tel" href="tel:+4915141620000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>0151 4162 0000</a>
+<a class="btn y" href="#buchen">Fahrt buchen</a>
+<button type="button" class="mn" aria-label="Menü" aria-expanded="false" aria-controls="menue"><svg class="auf" aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg><svg class="zu" aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+</div></header>
+<main id="inhalt">
+<section class="hero fahrt" id="buchen">
+<div class="bg"><img src="images/fahrt.webp" alt="Hellelfenbeinfarbenes Taxi auf der Landstraße, am Horizont die Alpen" width="1920" height="1072" fetchpriority="high"></div>
+<div class="wrap">
+<div class="hd"><h1><span style="color:#FFCC00">Taxi</span>Freising.de</h1><p>Ihr Taxi in Freising: Flughafen, Stadt und Umland. Tag und Nacht.</p></div>
+<div class="card" id="karte">
+<div data-schritt="0">
+<div class="r1">
+<div class="weg">
+<div class="f"><label for="von">Abholort</label><input class="in" id="von" autocomplete="off" placeholder="Straße, Ort oder Flughafen"></div>
+<button type="button" class="sw" id="tausch" aria-label="Abholort und Zielort tauschen"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M120.49,167.51a12,12,0,0,1,0,17l-32,32a12,12,0,0,1-17,0l-32-32a12,12,0,1,1,17-17L68,179V48a12,12,0,0,1,24,0V179l11.51-11.52A12,12,0,0,1,120.49,167.51Zm96-96-32-32a12,12,0,0,0-17,0l-32,32a12,12,0,0,0,17,17L164,77V208a12,12,0,0,0,24,0V77l11.51,11.52a12,12,0,0,0,17-17Z"/></svg></button>
+<div class="f"><label for="nach">Zielort</label><input class="in" id="nach" autocomplete="off" placeholder="Straße, Ort oder Flughafen"></div>
 </div>
-
-<!-- VORTEILE -->
-<section class="features-section" id="vorteile">
-  <div class="container">
-    <div class="section-label">UNSERE VORTEILE</div>
-    <h2 class="section-title">Warum Taxi Freising?</h2>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">⚡</div>
-        <h3>Schnelle Abholung</h3>
-        <p>Pünktlich und zuverlässig – wir sind genau dann da, wenn Sie uns brauchen.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">€</div>
-        <h3>Festpreise</h3>
-        <p>Keine versteckten Kosten. Transparente Festpreise für alle Fahrten – auch zum Flughafen.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🕐</div>
-        <h3>24/7 Service</h3>
-        <p>Rund um die Uhr für Sie erreichbar – auch an Feiertagen und nachts.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">✈️</div>
-        <h3>Flughafentransfer</h3>
-        <p>60 Minuten kostenlose Wartezeit bei Flugverspätungen inklusive.</p>
-      </div>
-    </div>
-  </div>
+<div class="r1b"><div class="f" data-vor><label for="dat">Datum</label><input class="in" id="dat" type="date" style="padding:0 8px"></div><div class="f" data-vor><label for="zeit">Uhrzeit</label><input class="in" id="zeit" type="time" value="08:00"></div><div class="f"><span>Personen</span><div class="stp" id="pax"><button type="button" aria-label="Eine Person weniger"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></svg></button><b aria-live="polite">1</b><button type="button" aria-label="Eine Person mehr"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></button></div></div></div>
+</div>
+<div class="r2">
+<div class="seg" id="wann" role="group" aria-label="Wann möchten Sie fahren?"><button type="button" data-v="vor" class="on" aria-pressed="true">Vorbestellen</button><button type="button" data-v="sofort" class="" aria-pressed="false">Jetzt sofort</button></div>
+<div class="str" aria-live="polite"><div id="strecke" style="font-weight:600">Abholort und Zielort eingeben</div><div id="preisinfo" style="font-size:15px;color:#445766">Der Preis erscheint sofort.</div></div>
+<div class="pr" id="preis" aria-live="polite" hidden></div>
+<div class="go"><button type="button" class="btn y" id="weiter" data-vor>Weiter<svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button><a class="btn y" href="tel:+4915141620000" data-sofort hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Anrufen</a><a class="btn o" id="wa" href="https://wa.me/4915141620000" target="_blank" rel="noopener" data-sofort hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg>WhatsApp</a></div>
+</div>
+<p class="meld" id="hinweis" role="alert" hidden></p>
+</div>
+<div data-schritt="1" hidden>
+<div class="kz"><div><b id="z-kurz"></b><small id="z-wann"></small></div><button type="button" class="txt" id="zurueck">Ändern</button></div>
+<form class="dt" id="daten" novalidate>
+<div class="f"><label for="nm">Name</label><input class="in" id="nm" name="nm" autocomplete="name" data-fokus></div>
+<div class="f"><label for="em">E-Mail</label><input class="in" id="em" name="em" type="email" autocomplete="email" inputmode="email"></div>
+<div class="f"><label for="tl">Telefon oder WhatsApp</label><input class="in" id="tl" name="tl" type="tel" autocomplete="tel"></div>
+<div class="f" id="f-genau-von"><label for="gv">Straße und Hausnummer der Abholung</label><input class="in" id="gv" name="gv" autocomplete="off"></div>
+<div class="f" id="f-genau-nach"><label for="gn">Zieladresse genau (optional)</label><input class="in" id="gn" name="gn" autocomplete="off"></div>
+<div class="f" id="f-flug"><label for="fl">Flugnummer (optional)</label><input class="in" id="fl" name="fl" placeholder="LH 1234" autocomplete="off"></div>
+<div class="f"><span>Kindersitze, kostenlos</span><div class="stp" id="kind"><button type="button" aria-label="Ein Kindersitz weniger"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></svg></button><b aria-live="polite">1</b><button type="button" aria-label="Ein Kindersitz mehr"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></button></div></div>
+<div class="f" id="f-alter" hidden><label for="al">Alter der Kinder</label><input class="in" id="al" name="al" placeholder="z. B. 2 und 6 Jahre" autocomplete="off"></div>
+<div class="f w"><span>Bezahlen</span><div class="seg" id="zahl" role="group" aria-label="Bezahlen"><button type="button" data-v="Bar" class="on" aria-pressed="true">Bar</button><button type="button" data-v="Karte" class="" aria-pressed="false">Karte</button><button type="button" data-v="Rechnung (Firma)" class="" aria-pressed="false">Firma, Rechnung</button></div></div>
+<button type="submit" class="btn y" id="senden">Jetzt buchen</button>
+<p class="klein w">Mit der Buchung gelten unsere <a href="agb.html">AGB</a>. Hinweise zum <a href="datenschutz.html">Datenschutz</a>.</p>
+</form>
+<p class="meld" id="nein" role="alert" hidden></p>
+<p class="lang">Hin- und Rückfahrt oder besondere Wünsche? <a id="lang" href="anfrage.html">Zum ausführlichen Formular</a></p>
+</div>
+<div class="fertig" data-schritt="2" hidden>
+<div><h3 id="d-name" tabindex="-1" data-fokus></h3><p><b id="d-kurz"></b><br><span id="d-wann"></span></p><p style="margin-top:8px">Buchungsnummer: <b id="d-nr"></b></p><p style="color:#445766">Eine E-Mail mit allen Angaben ist unterwegs an <b id="d-mail"></b>. Wir prüfen die Fahrt und schicken Ihnen dann die verbindliche Bestätigung. Fragen? <a href="tel:+4915141620000">0151 4162 0000</a></p><p id="d-nacht" hidden style="margin-top:10px"><b>Ihre Fahrt liegt in der Nacht.</b> Bitte rufen Sie uns zur Sicherheit zusätzlich kurz an.</p></div>
+<button type="button" class="btn o" id="neu">Neue Fahrt</button>
+</div>
+</div>
+</div>
 </section>
-
-<!-- ÜBER UNS -->
-<section class="about-section">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-image">
-        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80" alt="Taxi Freising" onerror="this.style.display='none'">
-        <div class="about-badge">
-          <strong>20+</strong>
-          <span>Jahre Erfahrung</span>
-        </div>
-      </div>
-      <div class="about-content">
-        <div class="section-label">ÜBER UNS</div>
-        <h2 class="section-title left">Ihr vertrauenswürdiger<br><span class="accent">Taxiservice in Freising</span></h2>
-        <p>Wir sind Ihr zuverlässiger Partner für alle Taxifahrten in und um Freising. Von der einfachen Stadtfahrt bis zum professionellen Flughafentransfer – wir stehen Ihnen rund um die Uhr zur Verfügung.</p>
-        <ul class="about-list">
-          <li><span class="check">✓</span> Zuverlässiger Transport</li>
-          <li><span class="check">✓</span> Professionelle Fahrer</li>
-          <li><span class="check">✓</span> Moderne Fahrzeuge</li>
-          <li><span class="check">✓</span> Kindersitze kostenlos</li>
-        </ul>
-        <a href="anfrage.html" class="btn-yellow">Jetzt buchen →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LEISTUNGEN -->
-<section class="services-section">
-  <div class="container">
-    <div class="section-label">LEISTUNGEN</div>
-    <h2 class="section-title">Was wir anbieten</h2>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-num">01</div>
-        <div class="service-icon-lg">✈️</div>
-        <h3>Flughafentransfer</h3>
-        <p>Entspannter Start in den Urlaub. Kein Stress mit Parken oder Gepäck.</p>
-        <a href="flughafentransfer.html" class="service-link">Mehr erfahren →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-num">02</div>
-        <div class="service-icon-lg">🚗</div>
-        <h3>Kombi-Fahrzeug</h3>
-        <p>Viel Gepäck oder größere Gruppe? Unser Kombi-Taxi ist die perfekte Lösung.</p>
-        <a href="leistungen.html" class="service-link">Mehr erfahren →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-num">03</div>
-        <div class="service-icon-lg">🚐</div>
-        <h3>Grossraum-Taxi</h3>
-        <p>Bis zu 8 Fahrgäste. Ideal für Familien und kleine Gruppen.</p>
-        <a href="leistungen.html" class="service-link">Mehr erfahren →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-num">04</div>
-        <div class="service-icon-lg">📦</div>
-        <h3>Kurierfahrten</h3>
-        <p>Schnelle Lieferung von Dokumenten, Medikamenten und Waren – 24/7.</p>
-        <a href="leistungen.html" class="service-link">Mehr erfahren →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<section class="stats-section">
-  <div class="container">
-    <div class="stats-grid">
-      <div class="stat-item">
-        <div class="stat-number accent">100.000+</div>
-        <div class="stat-label">Zufriedene Kunden</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number accent">24/7</div>
-        <div class="stat-label">Erreichbar</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number accent">20+</div>
-        <div class="stat-label">Jahre Erfahrung</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number accent">100%</div>
-        <div class="stat-label">Festpreise</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="faq-section">
-  <div class="container">
-    <div class="section-label">FAQ</div>
-    <h2 class="section-title">Häufig gestellte Fragen</h2>
-    <div class="faq-grid">
-      <div class="faq-item">
-        <div class="faq-icon">?</div>
-        <h4>Ist es sicher?</h4>
-        <p>Ja, alle unsere Fahrer sind lizenziert und versichert. Wir setzen auf höchste Sicherheitsstandards.</p>
-      </div>
-      <div class="faq-item">
-        <div class="faq-icon">?</div>
-        <h4>Kann ich online buchen?</h4>
-        <p>Ja, Sie können bequem über unser Online-Formular anfragen und erhalten schnell ein Festpreisangebot.</p>
-      </div>
-      <div class="faq-item">
-        <div class="faq-icon">?</div>
-        <h4>Wie lange warten Sie am Flughafen?</h4>
-        <p>Bis zu 60 Minuten Wartezeit nach der Landung sind kostenlos inklusive.</p>
-      </div>
-      <div class="faq-item">
-        <div class="faq-icon">?</div>
-        <h4>Gibt es Kindersitze?</h4>
-        <p>Ja, Kindersitze sind kostenlos auf Anfrage verfügbar. Bitte bei der Buchung angeben.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="container">
-    <h2>Bereit für Ihre Fahrt?</h2>
-    <p>Fordern Sie jetzt kostenlos Ihr persönliches Festpreisangebot an.</p>
-    <div class="cta-buttons">
-      <a href="anfrage.html" class="btn-yellow">Online anfragen →</a>
-      <a href="tel:+4915141620000" class="btn-white-outline">📞 0151 4162 0000</a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <span>🚖</span>
-          <div><strong>Taxi</strong> Freising</div>
-        </div>
-        <p>N &amp; N Taxi GbR<br>Eisvogelweg 2<br>85356 Freising</p>
-        <div class="footer-contact">
-          <a href="tel:+4915141620000">📞 0151 4162 0000</a>
-          <a href="mailto:osman@taxifreising.de">✉️ osman@taxifreising.de</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="leistungen.html">Leistungen</a></li>
-          <li><a href="preise.html">Tarife</a></li>
-          <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Leistungen</h4>
-        <ul>
-          <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-          <li><a href="leistungen.html">Kombi-Fahrzeug</a></li>
-          <li><a href="leistungen.html">Grossraum-Taxi</a></li>
-          <li><a href="leistungen.html">Kurierfahrten</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Buchen</h4>
-        <ul>
-          <li><a href="anfrage.html">Anfrage senden</a></li>
-          <li><a href="mailto:osman@taxifreising.de">Per E-Mail</a></li>
-          <li><a href="impressum.html">Impressum</a></li>
-          <li><a href="datenschutz.html">Datenschutz</a></li>
-          <li><a href="agb.html">AGB</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Taxi Freising – N &amp; N Taxi GbR. Alle Rechte vorbehalten.</p>
-    </div>
-  </div>
-</footer>
-
-<script src="app.js"></script>
-<script>
-// Quick booking form → redirect to anfrage page with prefilled data
-document.getElementById('quickBookForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const ab = document.getElementById('qb-abholort').value;
-  const zi = document.getElementById('qb-zielort').value;
-  const dt = document.getElementById('qb-datetime').value;
-  const pa = document.getElementById('qb-passengers').value;
-  const params = new URLSearchParams({ abholort: ab, zielort: zi, datetime: dt, fahrgaeste: pa });
-  window.location.href = 'anfrage.html?' + params.toString();
-});
-</script>
+<section class="sec" id="tarife"><div class="wrap"><h2>Was kostet die Fahrt?</h2>
+<p class="lead" style="margin-top:14px">Ziel antippen, Strecke und Preis sehen. Die Preise gelten für bis zu 4 Personen und eine einfache Fahrt.</p>
+<div class="duo">
+<div class="plan"><svg class="map" viewBox="0 0 640 559" role="img" aria-label="Karte der Fahrstrecken rund um Freising. Die gewählte Strecke ist gelb markiert."><path class="r" d="M285 212L284 213L285 217L282 222L280 224L278 234L282 235L285 236L285 239L286 249L282 256L282 263L286 264L287 265L290 265L290 268L299 267L307 267L308 268L309 272L311 273L321 272L320 268L321 268L321 266"/><path class="r" d="M285 212L284 213L283 211L295 206L303 204L308 201L314 200L315 201L314 202L314 201L318 198L332 195L341 189L358 175L373 173L384 165L394 162L403 158L421 144L422 143L426 141L429 138L430 136L427 134L428 131"/><path class="r" d="M285 212L284 213L283 211L289 209L293 215L295 216L301 212L307 212L315 238L320 242L335 241L340 242L361 240L366 242L369 247L367 267L369 275L374 283L387 295L390 299L391 305L391 310L387 318L388 327L387 331L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 249L282 256L281 266L278 278L275 285L273 292L285 301L287 298L289 299L286 306"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L278 256L273 269L265 276L257 285L251 288L250 287L252 287L247 295L245 305L243 305L239 301L227 302L226 299L223 297L222 302"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L279 255L271 270L265 276L259 283L254 287L247 289L226 291L212 295L203 300L161 330L158 330L159 333L151 338L147 342L147 345L150 350L146 356L149 357L149 356L151 357"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L229 290L215 294L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 347L211 370L211 377L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L271 270L252 288L224 291L207 297L150 338L132 358L127 370L124 382L55 375L56 379"/><path class="r" d="M285 212L283 211L289 209L295 216L301 212L307 212L312 228L321 224L350 221L369 217L408 199L430 184L446 167L489 95L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><path class="r" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L283 269L281 267L281 264L282 257L286 249L285 239L285 236L282 235L279 234L278 233L280 224L282 222L284 218L282 217L280 212L286 210L286 211L285 212"/><path class="r" d="M321 266L320 266L321 271L321 272L342 269L346 262L349 261L366 258L368 259L368 262L368 261L369 247L373 237L374 232L372 218L373 216L402 203L419 193L435 180L451 160L453 159L449 151L443 144L445 137L442 138L434 138L432 135L430 136L427 134L428 131"/><path class="r" d="M321 266L320 266L321 272L342 269L348 261L365 258L367 259L368 270L370 278L375 284L387 294L390 299L391 304L391 310L387 318L387 330L385 334L377 341L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="r" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L191 310L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="r" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L207 297L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="r" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L206 347L211 370L211 378L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="r" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L280 269L275 268L273 269L265 276L259 282L257 285L251 288L250 288L250 287L251 286L252 287L247 295L245 305L243 305L239 301L234 301L227 302L226 299L223 297L222 297L222 302"/><path class="r" d="M321 266L320 271L311 272L310 272L308 267L306 266L280 269L273 268L265 276L258 284L253 287L246 289L232 290L223 291L214 294L206 298L152 337L143 344L136 352L130 362L126 373L124 383L123 381L55 375L56 379L56 379"/><path class="r" d="M321 266L321 272L342 269L349 261L366 258L368 262L369 247L374 232L372 218L414 196L439 175L453 157L488 96L498 90L514 86L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><path class="c" data-w="fs-muc" pathLength="1" d="M285 212L284 213L285 217L282 222L280 224L278 234L282 235L285 236L285 239L286 249L282 256L282 263L286 264L287 265L290 265L290 268L299 267L307 267L308 268L309 272L311 273L321 272L320 268L321 268L321 266"/><path class="a" data-w="fs-muc" pathLength="1" d="M285 212L284 213L285 217L282 222L280 224L278 234L282 235L285 236L285 239L286 249L282 256L282 263L286 264L287 265L290 265L290 268L299 267L307 267L308 268L309 272L311 273L321 272L320 268L321 268L321 266"/><path class="c" data-w="fs-moo" pathLength="1" d="M285 212L284 213L283 211L295 206L303 204L308 201L314 200L315 201L314 202L314 201L318 198L332 195L341 189L358 175L373 173L384 165L394 162L403 158L421 144L422 143L426 141L429 138L430 136L427 134L428 131"/><path class="a" data-w="fs-moo" pathLength="1" d="M285 212L284 213L283 211L295 206L303 204L308 201L314 200L315 201L314 202L314 201L318 198L332 195L341 189L358 175L373 173L384 165L394 162L403 158L421 144L422 143L426 141L429 138L430 136L427 134L428 131"/><path class="c" data-w="fs-erd" pathLength="1" d="M285 212L284 213L283 211L289 209L293 215L295 216L301 212L307 212L315 238L320 242L335 241L340 242L361 240L366 242L369 247L367 267L369 275L374 283L387 295L390 299L391 305L391 310L387 318L388 327L387 331L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="a" data-w="fs-erd" pathLength="1" d="M285 212L284 213L283 211L289 209L293 215L295 216L301 212L307 212L315 238L320 242L335 241L340 242L361 240L366 242L369 247L367 267L369 275L374 283L387 295L390 299L391 305L391 310L387 318L388 327L387 331L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="c" data-w="fs-hbm" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 249L282 256L281 266L278 278L275 285L273 292L285 301L287 298L289 299L286 306"/><path class="a" data-w="fs-hbm" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 249L282 256L281 266L278 278L275 285L273 292L285 301L287 298L289 299L286 306"/><path class="c" data-w="fs-neu" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L278 256L273 269L265 276L257 285L251 288L250 287L252 287L247 295L245 305L243 305L239 301L227 302L226 299L223 297L222 302"/><path class="a" data-w="fs-neu" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L278 256L273 269L265 276L257 285L251 288L250 287L252 287L247 295L245 305L243 305L239 301L227 302L226 299L223 297L222 302"/><path class="c" data-w="fs-ush" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L279 255L271 270L265 276L259 283L254 287L247 289L226 291L212 295L203 300L161 330L158 330L159 333L151 338L147 342L147 345L150 350L146 356L149 357L149 356L151 357"/><path class="a" data-w="fs-ush" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L279 255L271 270L265 276L259 283L254 287L247 289L226 291L212 295L203 300L161 330L158 330L159 333L151 338L147 342L147 345L150 350L146 356L149 357L149 356L151 357"/><path class="c" data-w="fs-are" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="a" data-w="fs-are" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="c" data-w="fs-mes" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L229 290L215 294L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="a" data-w="fs-mes" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L229 290L215 294L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="c" data-w="fs-hbf" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 347L211 370L211 377L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="a" data-w="fs-hbf" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 347L211 370L211 377L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="c" data-w="fs-dac" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L271 270L252 288L224 291L207 297L150 338L132 358L127 370L124 382L55 375L56 379"/><path class="a" data-w="fs-dac" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L271 270L252 288L224 291L207 297L150 338L132 358L127 370L124 382L55 375L56 379"/><path class="c" data-w="fs-lan" pathLength="1" d="M285 212L283 211L289 209L295 216L301 212L307 212L312 228L321 224L350 221L369 217L408 199L430 184L446 167L489 95L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><path class="a" data-w="fs-lan" pathLength="1" d="M285 212L283 211L289 209L295 216L301 212L307 212L312 228L321 224L350 221L369 217L408 199L430 184L446 167L489 95L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><path class="c" data-w="muc-fs" pathLength="1" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L283 269L281 267L281 264L282 257L286 249L285 239L285 236L282 235L279 234L278 233L280 224L282 222L284 218L282 217L280 212L286 210L286 211L285 212"/><path class="a" data-w="muc-fs" pathLength="1" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L283 269L281 267L281 264L282 257L286 249L285 239L285 236L282 235L279 234L278 233L280 224L282 222L284 218L282 217L280 212L286 210L286 211L285 212"/><path class="c" data-w="muc-moo" pathLength="1" d="M321 266L320 266L321 271L321 272L342 269L346 262L349 261L366 258L368 259L368 262L368 261L369 247L373 237L374 232L372 218L373 216L402 203L419 193L435 180L451 160L453 159L449 151L443 144L445 137L442 138L434 138L432 135L430 136L427 134L428 131"/><path class="a" data-w="muc-moo" pathLength="1" d="M321 266L320 266L321 271L321 272L342 269L346 262L349 261L366 258L368 259L368 262L368 261L369 247L373 237L374 232L372 218L373 216L402 203L419 193L435 180L451 160L453 159L449 151L443 144L445 137L442 138L434 138L432 135L430 136L427 134L428 131"/><path class="c" data-w="muc-erd" pathLength="1" d="M321 266L320 266L321 272L342 269L348 261L365 258L367 259L368 270L370 278L375 284L387 294L390 299L391 304L391 310L387 318L387 330L385 334L377 341L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="a" data-w="muc-erd" pathLength="1" d="M321 266L320 266L321 272L342 269L348 261L365 258L367 259L368 270L370 278L375 284L387 294L390 299L391 304L391 310L387 318L387 330L385 334L377 341L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="c" data-w="muc-are" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L191 310L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="a" data-w="muc-are" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L191 310L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="c" data-w="muc-mes" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L207 297L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="a" data-w="muc-mes" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L207 297L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="c" data-w="muc-hbf" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L206 347L211 370L211 378L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="a" data-w="muc-hbf" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L206 347L211 370L211 378L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="c" data-w="muc-neu" pathLength="1" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L280 269L275 268L273 269L265 276L259 282L257 285L251 288L250 288L250 287L251 286L252 287L247 295L245 305L243 305L239 301L234 301L227 302L226 299L223 297L222 297L222 302"/><path class="a" data-w="muc-neu" pathLength="1" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L280 269L275 268L273 269L265 276L259 282L257 285L251 288L250 288L250 287L251 286L252 287L247 295L245 305L243 305L239 301L234 301L227 302L226 299L223 297L222 297L222 302"/><path class="c" data-w="muc-dac" pathLength="1" d="M321 266L320 271L311 272L310 272L308 267L306 266L280 269L273 268L265 276L258 284L253 287L246 289L232 290L223 291L214 294L206 298L152 337L143 344L136 352L130 362L126 373L124 383L123 381L55 375L56 379L56 379"/><path class="a" data-w="muc-dac" pathLength="1" d="M321 266L320 271L311 272L310 272L308 267L306 266L280 269L273 268L265 276L258 284L253 287L246 289L232 290L223 291L214 294L206 298L152 337L143 344L136 352L130 362L126 373L124 383L123 381L55 375L56 379L56 379"/><path class="c" data-w="muc-lan" pathLength="1" d="M321 266L321 272L342 269L349 261L366 258L368 262L369 247L374 232L372 218L414 196L439 175L453 157L488 96L498 90L514 86L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><path class="a" data-w="muc-lan" pathLength="1" d="M321 266L321 272L342 269L349 261L366 258L368 262L369 247L374 232L372 218L414 196L439 175L453 157L488 96L498 90L514 86L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><g class="lb" data-o="fs"><circle cx="285" cy="212" r="6"/><text x="272" y="204" text-anchor="end">Freising</text></g><g class="lb" data-o="muc"><circle cx="321" cy="265" r="6"/><text x="335" y="267" text-anchor="start">Flughafen</text></g><g class="lb" data-o="moo"><circle cx="428" cy="131" r="6"/><text x="440" y="125" text-anchor="start">Moosburg</text></g><g class="lb" data-o="erd"><circle cx="394" cy="339" r="6"/><text x="407" y="345" text-anchor="start">Erding</text></g><g class="lb" data-o="hbm"><circle cx="286" cy="306" r="6"/><text x="296" y="326" text-anchor="start">Hallbergmoos</text></g><g class="lb" data-o="neu"><circle cx="222" cy="302" r="6"/><text x="210" y="298" text-anchor="end">Neufahrn</text></g><g class="lb" data-o="ush"><circle cx="151" cy="357" r="6"/><text x="137" y="345" text-anchor="end">Unterschleißheim</text></g><g class="lb" data-o="are"><circle cx="193" cy="420" r="6"/><text x="180" y="425" text-anchor="end">Allianz Arena</text></g><g class="lb" data-o="mes"><circle cx="250" cy="514" r="6"/><text x="264" y="520" text-anchor="start">Messe München</text></g><g class="lb" data-o="hbf"><circle cx="143" cy="509" r="6"/><text x="130" y="515" text-anchor="end">München Hbf</text></g><g class="lb" data-o="dac"><circle cx="57" cy="379" r="6"/><text x="59" y="406" text-anchor="middle">Dachau</text></g><g class="lb" data-o="lan"><circle cx="583" cy="45" r="6"/><text x="569" y="47" text-anchor="end">Landshut</text></g></svg></div>
+<div class="liste">
+<div class="seg" id="ab" style="margin-bottom:8px;background:#DCE5EA" role="group" aria-label="Startpunkt"><button type="button" data-v="fs" class="on" aria-pressed="true">Ab Freising</button><button type="button" data-v="muc" class="" aria-pressed="false">Ab Flughafen</button></div>
+<div id="wege" data-ab="fs"></div>
+<a class="btn k" id="wegbuchen" href="#buchen" style="margin-top:12px">Diese Strecke buchen</a>
+</div></div>
+<dl class="tar">
+<div><dt>Mindestfahrpreis</dt><dd>5,90 €</dd></div><div><dt>je km bis 7 km</dt><dd>2,70 €</dd></div><div><dt>je km ab 7 km</dt><dd>2,50 €</dd></div><div><dt>Wartezeit je Stunde</dt><dd>39,00 €</dd></div><div><dt>einmalig ab 5 Personen</dt><dd>10,00 €</dd></div><div><dt>Fahrräder, pauschal</dt><dd>7,50 €</dd></div>
+</dl>
+<p style="margin-top:22px;color:#445766;font-size:16px;max-width:86ch">Wenn Sie online buchen, sehen Sie den Festpreis für Ihre genaue Adresse vorher. Ohne Vorbestellung gilt der Taxitarif des Landkreises Freising (oben, Stand Juni 2026).</p>
+<div style="margin-top:72px"><div class="fkopf"><h3 style="font-size:34px">Weiter weg ab Flughafen München</h3>
+<div class="f"><label for="fern">Ziel suchen</label><input class="in" id="fern" placeholder="z. B. Passau oder Tegernsee" autocomplete="off"></div></div>
+<div class="far top" id="fernliste"><div class="bab" data-n="salzburg"><span>Salzburg</span><b>423,50 €</b></div><div class="bab" data-n="innsbruck"><span>Innsbruck</span><b>474,50 €</b></div><div class="bab" data-n="augsburg"><span>Augsburg</span><b>206,50 €</b></div><div class="bab" data-n="nürnberg"><span>Nürnberg</span><b>369 €</b></div><div class="bab" data-n="kitzbühel"><span>Kitzbühel</span><b>384,50 €</b></div><div class="bab" data-n="regensburg"><span>Regensburg</span><b>243,50 €</b></div><div class="bab" data-n="ingolstadt"><span>Ingolstadt</span><b>172 €</b></div><div class="bab" data-n="garmisch-partenkirchen"><span>Garmisch-Partenkirchen</span><b>293,50 €</b></div><div class="bab" data-n="aichach" data-mehr><span>Aichach</span><b>190,50 €</b></div><div class="bab" data-n="altötting" data-mehr><span>Altötting</span><b>212 €</b></div><div class="bab" data-n="bad bayersoien" data-mehr><span>Bad Bayersoien</span><b>323 €</b></div><div class="bab" data-n="bad endorf" data-mehr><span>Bad Endorf</span><b>189 €</b></div><div class="bab" data-n="bad griesbach" data-mehr><span>Bad Griesbach</span><b>304,50 €</b></div><div class="bab" data-n="bad grönenbach" data-mehr><span>Bad Grönenbach</span><b>374,50 €</b></div><div class="bab" data-n="bad heilbrunn" data-mehr><span>Bad Heilbrunn</span><b>235 €</b></div><div class="bab" data-n="bad hindelang" data-mehr><span>Bad Hindelang</span><b>443 €</b></div><div class="bab" data-n="bad reichenhall" data-mehr><span>Bad Reichenhall</span><b>396 €</b></div><div class="bab" data-n="bad tölz" data-mehr><span>Bad Tölz</span><b>216 €</b></div><div class="bab" data-n="berchtesgaden" data-mehr><span>Berchtesgaden</span><b>446 €</b></div><div class="bab" data-n="dachau" data-mehr><span>Dachau</span><b>85,50 €</b></div><div class="bab" data-n="deggendorf" data-mehr><span>Deggendorf</span><b>260,50 €</b></div><div class="bab" data-n="dingolfing" data-mehr><span>Dingolfing</span><b>171,50 €</b></div><div class="bab" data-n="frankfurt" data-mehr><span>Frankfurt</span><b>870 €</b></div><div class="bab" data-n="friedrichshafen" data-mehr><span>Friedrichshafen</span><b>526,50 €</b></div><div class="bab" data-n="fürstenfeldbruck" data-mehr><span>Fürstenfeldbruck</span><b>124,50 €</b></div><div class="bab" data-n="günzburg, legoland" data-mehr><span>Günzburg, Legoland</span><b>306,50 €</b></div><div class="bab" data-n="ischgl" data-mehr><span>Ischgl</span><b>526,50 €</b></div><div class="bab" data-n="kaprun" data-mehr><span>Kaprun</span><b>493 €</b></div><div class="bab" data-n="kaufbeuren" data-mehr><span>Kaufbeuren</span><b>276 €</b></div><div class="bab" data-n="kochel am see" data-mehr><span>Kochel am See</span><b>249,50 €</b></div><div class="bab" data-n="konstanz" data-mehr><span>Konstanz</span><b>583,50 €</b></div><div class="bab" data-n="kufstein" data-mehr><span>Kufstein</span><b>301,50 €</b></div><div class="bab" data-n="landsberg am lech" data-mehr><span>Landsberg am Lech</span><b>213 €</b></div><div class="bab" data-n="landshut" data-mehr><span>Landshut</span><b>92 €</b></div><div class="bab" data-n="lech am arlberg" data-mehr><span>Lech am Arlberg</span><b>699,50 €</b></div><div class="bab" data-n="linz" data-mehr><span>Linz</span><b>540,50 €</b></div><div class="bab" data-n="mayrhofen" data-mehr><span>Mayrhofen</span><b>450 €</b></div><div class="bab" data-n="memmingen" data-mehr><span>Memmingen</span><b>334 €</b></div><div class="bab" data-n="miesbach" data-mehr><span>Miesbach</span><b>203 €</b></div><div class="bab" data-n="murnau" data-mehr><span>Murnau</span><b>249 €</b></div><div class="bab" data-n="oberpfaffenhofen" data-mehr><span>Oberpfaffenhofen</span><b>136 €</b></div><div class="bab" data-n="oberstdorf" data-mehr><span>Oberstdorf</span><b>453,50 €</b></div><div class="bab" data-n="passau" data-mehr><span>Passau</span><b>367,50 €</b></div><div class="bab" data-n="pfaffenhofen a.d. ilm" data-mehr><span>Pfaffenhofen a.d. Ilm</span><b>111,50 €</b></div><div class="bab" data-n="plattling" data-mehr><span>Plattling</span><b>240 €</b></div><div class="bab" data-n="prien am chiemsee" data-mehr><span>Prien am Chiemsee</span><b>296 €</b></div><div class="bab" data-n="reit im winkl" data-mehr><span>Reit im Winkl</span><b>337,50 €</b></div><div class="bab" data-n="rosenheim" data-mehr><span>Rosenheim</span><b>250 €</b></div><div class="bab" data-n="rottach-egern" data-mehr><span>Rottach-Egern</span><b>222,50 €</b></div><div class="bab" data-n="schliersee" data-mehr><span>Schliersee</span><b>218,50 €</b></div><div class="bab" data-n="schloss neuschwanstein" data-mehr><span>Schloss Neuschwanstein</span><b>359,50 €</b></div><div class="bab" data-n="seefeld in tirol" data-mehr><span>Seefeld in Tirol</span><b>374 €</b></div><div class="bab" data-n="starnberg" data-mehr><span>Starnberg</span><b>156,50 €</b></div><div class="bab" data-n="stuttgart" data-mehr><span>Stuttgart</span><b>547 €</b></div><div class="bab" data-n="tegernsee" data-mehr><span>Tegernsee</span><b>215 €</b></div><div class="bab" data-n="ulm" data-mehr><span>Ulm</span><b>370 €</b></div><div class="bab" data-n="wien" data-mehr><span>Wien</span><b>904,50 €</b></div><div class="bab" data-n="zell am see" data-mehr><span>Zell am See</span><b>475 €</b></div><div class="bab" data-n="zwiesel" data-mehr><span>Zwiesel</span><b>346,50 €</b></div><div class="bab" data-n="zürich" data-mehr><span>Zürich</span><b>781,50 €</b></div></div>
+<p id="fernleer" hidden style="margin-top:4px">Dieses Ziel steht nicht in der Liste. Rufen Sie uns an, wir nennen Ihnen den Preis: <a href="tel:+4915141620000"><b>0151 4162 0000</b></a></p>
+<p class="klein" style="margin-top:16px">Preisbeispiele für bis zu 4 Personen, einfache Fahrt ab Flughafen bis Ortsmitte. Den genauen Festpreis sehen Sie bei der Buchung.</p>
+</div></div></section>
+<section class="sec" id="flughafen"><div class="wrap"><div class="air" id="luft">
+<div class="pic"><img class="on" data-v="ab" src="images/abflug.webp" alt="Reisender mit Koffer in einer Flughafenhalle" loading="lazy"><img data-v="an" src="images/ankunft.webp" alt="Fahrer im Anzug hält ein Schild mit der Aufschrift Herzlich Willkommen" loading="lazy"></div>
+<div class="pan">
+<h2 id="luft-h">Wann muss ich los?</h2>
+<div class="seg" id="luftart" style="max-width:360px" role="group" aria-label="Abflug oder Ankunft"><button type="button" data-v="ab" class="on" aria-pressed="true">Ich fliege ab</button><button type="button" data-v="an" class="" aria-pressed="false">Ich lande</button></div>
+<div class="f" data-abflug><span>Abholung in</span><div class="chips" id="luftort" role="group" aria-label="Abholung in"><button type="button" data-v="fs" class="on" aria-pressed="true">Freising</button><button type="button" data-v="wst" class="" aria-pressed="false">Weihenstephan</button><button type="button" data-v="neu" class="" aria-pressed="false">Neufahrn</button><button type="button" data-v="moo" class="" aria-pressed="false">Moosburg</button><button type="button" data-v="erd" class="" aria-pressed="false">Erding</button></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px"><div class="f" style="width:150px"><label for="fz" id="fz-l">Abflug um</label><input class="in" id="fz" type="time" value="10:30"></div>
+<div class="f" data-abflug><span>Am Terminal sein</span><div class="chips" id="puffer" role="group" aria-label="Am Terminal sein"><button type="button" data-v="2" class="on" aria-pressed="true">2 Std. vorher</button><button type="button" data-v="3" class="" aria-pressed="false">3 Std. vorher</button></div></div></div>
+<div class="line" id="stops" aria-live="polite"><div class="hot"><b></b><span></span></div><div><b></b><span></span></div><div><b></b><span></span></div></div>
+<p id="luft-p" style="color:#445766"></p>
+<div><a class="btn y" id="luftbuchen" href="#buchen">Mit dieser Zeit buchen</a></div>
+</div></div></div></section>
+<section class="sec" id="fahrzeuge"><div class="wrap cars" id="wagen">
+<div class="pic"><img data-v="limo" src="images/limo.webp" alt="Cremefarbene Mercedes Limousine als Taxi" loading="lazy"><img class="on" data-v="kombi" src="images/kombi.webp" alt="Cremefarbener Mercedes Kombi als Taxi" loading="lazy"><img data-v="van" src="images/van.webp" alt="Cremefarbenes Mercedes Großraumtaxi" loading="lazy"><img data-v="koffer" src="images/kofferraum.webp" alt="Offener Kofferraum des Kombis mit mehreren Koffern" loading="lazy"><img data-v="innen" src="images/innen.webp" alt="Innenraum des Großraumtaxis mit gegenüberliegenden Ledersitzen" loading="lazy"></div>
+<div style="display:flex;flex-direction:column;gap:22px">
+<h2>Welches Taxi passt?</h2>
+<div class="f"><span>Personen</span><div class="stp" id="w-pax" style="max-width:220px"><button type="button" aria-label="Eine Person weniger"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></svg></button><b aria-live="polite">1</b><button type="button" aria-label="Eine Person mehr"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></button></div></div>
+<div class="f"><span>Gepäck</span><div class="chips" id="w-gep" role="group" aria-label="Gepäck"><button type="button" data-v="wenig" class="" aria-pressed="false">Wenig</button><button type="button" data-v="viel" class="on" aria-pressed="true">Viel</button></div></div>
+<div aria-live="polite" style="border-top:1px solid #C9D5DC;padding-top:20px"><h3 id="w-name" style="font-size:32px">Kombi</h3><p id="w-text" style="margin-top:6px;color:#445766">Bis zu 4 Personen und großer Kofferraum. Unsere erste Wahl für den Urlaub.</p></div>
+<div><button type="button" class="btn o" id="w-innen">Kofferraum zeigen</button></div>
+</div>
+</div></section>
+<section class="sec" id="leistungen"><div class="wrap"><span id="vorteile"></span><h2 style="max-width:18ch">Mehr als nur zum Flughafen</h2>
+<div class="srv" style="margin-top:36px">
+<div class="big"><img src="images/kindersitz.webp" alt="Kindersitz mit Teddybär auf der Rückbank" loading="lazy"><div style="padding:26px 28px 28px"><h3>Kindersitze kostenlos</h3><p style="margin-top:8px">Babyschale, Kindersitz oder Sitzerhöhung. Bei der Buchung angeben, dann ist der Sitz eingebaut, wenn wir kommen.</p></div></div>
+<div class="foto"><img src="images/krankenfahrt-klinik.webp" alt="Taxifahrer hilft einer älteren Dame vor der Klinik beim Einsteigen" loading="lazy"><h3>Krankenfahrten</h3><p>Zu Klinik, Arzt, Dialyse oder Reha, mit Hilfe beim Ein- und Aussteigen.</p></div>
+<div class="foto"><img src="images/stadion.webp" alt="Fahrgäste steigen vor der beleuchteten Allianz Arena in ein Großraumtaxi" loading="lazy"><h3>Stadion und Konzerte</h3><p>Hin- und Rückfahrt vorab gebucht, mit festem Treffpunkt nach dem Abpfiff.</p></div>
+<div style="background:#FFCC00"><h3>Kurierfahrten</h3><p style="color:#2B3A45">Dokumente, Ersatzteile oder vergessenes Gepäck. Direkt gefahren, noch am selben Tag.</p></div>
+<div style="background:#DCE7ED"><h3>Firmen fahren auf Rechnung</h3><p>Für Mitarbeiter, Gäste und Geschäftspartner, auf Wunsch mit Namensschild.</p></div>
+</div>
+<p style="margin-top:24px"><a href="leistungen.html"><b>Alle Leistungen ansehen</b></a></p></div></section>
+<section class="dom" style="margin-top:112px"><img src="images/domberg.webp" srcset="images/domberg-900.webp 900w, images/domberg.webp 1920w" sizes="100vw" width="1920" height="993" alt="Der Freisinger Domberg von Süden, davor eine Wiese" loading="lazy"><div class="wrap"><div class="box">
+<h2>Den Koffer trug hier schon ein Bär</h2>
+<p style="margin-top:14px;font-size:20px;max-width:58ch">Der Legende nach schleppte er dem heiligen Korbinian das Gepäck bis nach Rom. Heute steht der Bär im Freisinger Stadtwappen. Um Ihre Koffer kümmern sich unsere Fahrer, mit über 20 Jahren Erfahrung.</p>
+</div></div></section>
+<section class="sec" id="kontakt"><div class="wrap end">
+<div><h2 style="margin-bottom:22px">Häufige Fragen</h2>
+<details open><summary>Wie lange warten Sie am Flughafen?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Bis zu 60 Minuten nach der Landung warten wir kostenlos. Verspätungen sehen wir über Ihre Flugnummer.</p></details><details><summary>Kann ich kostenlos stornieren?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Ja, bis 3 Stunden vor der Abholung.</p></details><details><summary>Wie kann ich bezahlen?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Bar oder mit Karte: Visa, Mastercard, American Express, Diners Club und Maestro. Firmenkunden zahlen auf Wunsch per Rechnung.</p></details><details><summary>Ich brauche sofort ein Taxi. Was tun?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></summary><p>Rufen Sie uns an, das geht am schnellsten: 0151 4162 0000. Wir sind rund um die Uhr erreichbar.</p></details>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<h2>Lieber persönlich?</h2>
+<p class="lead">Rufen Sie an oder schreiben Sie uns. Wir sind rund um die Uhr erreichbar.</p>
+<div class="reihe"><a class="btn k" href="tel:+4915141620000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>0151 4162 0000</a><a class="btn o" href="https://wa.me/4915141620000" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg>WhatsApp</a></div>
+<p style="color:#445766">N &amp; N Taxi GbR, Eisvogelweg 2, 85356 Freising<br><a href="mailto:osman@taxifreising.de">osman@taxifreising.de</a></p>
+</div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div style="background:#fff;border-radius:14px;padding:12px 16px;width:max-content;height:max-content"><img src="images/logo.webp" alt="Freising Taxi" width="163" height="200" style="height:92px;width:auto" loading="lazy"></div>
+<ul><li><a href="flughafentransfer.html">Flughafentransfer</a></li><li><a href="preise.html">Tarife</a></li><li><a href="fuhrpark.html">Fahrzeuge</a></li><li><a href="leistungen.html">Leistungen</a></li></ul>
+<ul><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li></ul>
+<p style="font-size:15px;line-height:1.55">N &amp; N Taxi GbR<br>Eisvogelweg 2, 85356 Freising<br><br>Foto Domberg: vuxi (CC BY 3.0), Wikimedia Commons, zugeschnitten. Strecken: © OpenStreetMap-Mitwirkende.<br><br>© 2026 N &amp; N Taxi GbR</p>
+</div></footer>
+<div class="bar"><a class="btn o" href="tel:+4915141620000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Anruf</a><a class="btn o" href="https://wa.me/4915141620000" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg>Chat</a><a class="btn y" href="#buchen">Fahrt buchen</a></div>
+</div>
+<script src="site.js?v=041b8ddc"></script>
 </body>
 </html>

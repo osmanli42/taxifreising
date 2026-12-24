@@ -1,0 +1,267 @@
+{
+ "stand": "2026-12-24",
+ "wege": {
+  "fs": {
+   "neu": 38,
+   "are": 77.5,
+   "muc": 37.5,
+   "moo": 50,
+   "erd": 66,
+   "hbm": 37.5,
+   "mes": 116.5,
+   "hbf": 99.5
+  },
+  "muc": {
+   "fs": 37.5,
+   "hbm": 37.5,
+   "neu": 38.5,
+   "moo": 67.5,
+   "erd": 50,
+   "are": 76.5,
+   "hbf": 96,
+   "mes": 90
+  }
+ },
+ "fern": [
+  [
+   "Aichach",
+   190.5
+  ],
+  [
+   "Altötting",
+   212
+  ],
+  [
+   "Augsburg",
+   206.5
+  ],
+  [
+   "Bad Bayersoien",
+   323
+  ],
+  [
+   "Bad Endorf",
+   189
+  ],
+  [
+   "Bad Griesbach",
+   304.5
+  ],
+  [
+   "Bad Grönenbach",
+   374.5
+  ],
+  [
+   "Bad Heilbrunn",
+   235
+  ],
+  [
+   "Bad Hindelang",
+   443
+  ],
+  [
+   "Bad Reichenhall",
+   396
+  ],
+  [
+   "Bad Tölz",
+   216
+  ],
+  [
+   "Berchtesgaden",
+   446
+  ],
+  [
+   "Dachau",
+   85.5
+  ],
+  [
+   "Deggendorf",
+   260.5
+  ],
+  [
+   "Dingolfing",
+   171.5
+  ],
+  [
+   "Frankfurt",
+   870
+  ],
+  [
+   "Friedrichshafen",
+   526.5
+  ],
+  [
+   "Fürstenfeldbruck",
+   124.5
+  ],
+  [
+   "Garmisch-Partenkirchen",
+   293.5
+  ],
+  [
+   "Günzburg, Legoland",
+   306.5
+  ],
+  [
+   "Ingolstadt",
+   172
+  ],
+  [
+   "Innsbruck",
+   474.5
+  ],
+  [
+   "Ischgl",
+   526.5
+  ],
+  [
+   "Kaprun",
+   493
+  ],
+  [
+   "Kaufbeuren",
+   276
+  ],
+  [
+   "Kitzbühel",
+   384.5
+  ],
+  [
+   "Kochel am See",
+   249.5
+  ],
+  [
+   "Konstanz",
+   583.5
+  ],
+  [
+   "Kufstein",
+   301.5
+  ],
+  [
+   "Landsberg am Lech",
+   213
+  ],
+  [
+   "Landshut",
+   92
+  ],
+  [
+   "Lech am Arlberg",
+   699.5
+  ],
+  [
+   "Linz",
+   540.5
+  ],
+  [
+   "Mayrhofen",
+   450
+  ],
+  [
+   "Memmingen",
+   334
+  ],
+  [
+   "Miesbach",
+   203
+  ],
+  [
+   "Murnau",
+   249
+  ],
+  [
+   "Nürnberg",
+   369
+  ],
+  [
+   "Oberpfaffenhofen",
+   136
+  ],
+  [
+   "Oberstdorf",
+   453.5
+  ],
+  [
+   "Passau",
+   367.5
+  ],
+  [
+   "Pfaffenhofen a.d. Ilm",
+   111.5
+  ],
+  [
+   "Plattling",
+   240
+  ],
+  [
+   "Prien am Chiemsee",
+   296
+  ],
+  [
+   "Regensburg",
+   243.5
+  ],
+  [
+   "Reit im Winkl",
+   337.5
+  ],
+  [
+   "Rosenheim",
+   250
+  ],
+  [
+   "Rottach-Egern",
+   222.5
+  ],
+  [
+   "Salzburg",
+   423.5
+  ],
+  [
+   "Schliersee",
+   218.5
+  ],
+  [
+   "Schloss Neuschwanstein",
+   359.5
+  ],
+  [
+   "Seefeld in Tirol",
+   374
+  ],
+  [
+   "Starnberg",
+   156.5
+  ],
+  [
+   "Stuttgart",
+   547
+  ],
+  [
+   "Tegernsee",
+   215
+  ],
+  [
+   "Ulm",
+   370
+  ],
+  [
+   "Wien",
+   904.5
+  ],
+  [
+   "Zell am See",
+   475
+  ],
+  [
+   "Zürich",
+   781.5
+  ],
+  [
+   "Zwiesel",
+   346.5
+  ]
+ ]
+}

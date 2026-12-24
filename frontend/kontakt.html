@@ -1,158 +1,43 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kontakt – Taxi Freising</title>
-  <meta name="description" content="Taxi Freising – Kontakt. 24/7 erreichbar. Tel: 0151 4162 0000">
-  <link rel="stylesheet" href="styles.css?v=20260418">
-  <style>
-    .page-hero { background: var(--black); padding: 120px 0 48px; text-align: center; }
-    .page-hero h1 { font-size: clamp(28px,4vw,44px); font-weight: 800; color: var(--white); }
-    .page-hero p { color: rgba(255,255,255,0.6); font-size: 16px; margin-top: 10px; }
-    .content-section { padding: 60px 0 80px; background: var(--gray); }
-    .card { background: var(--white); border-radius: 20px; box-shadow: 0 8px 40px rgba(0,0,0,0.1); padding: 40px; margin-bottom: 24px; max-width: 700px; margin-left: auto; margin-right: auto; }
-    .contact-row { display: flex; align-items: flex-start; gap: 20px; padding: 24px 0; border-bottom: 1.5px solid #f0f0f0; }
-    .contact-row:last-child { border-bottom: none; }
-    .contact-icon { width: 52px; height: 52px; background: var(--yellow); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-    .contact-label { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--yellow); margin-bottom: 6px; }
-    .contact-value { font-size: 20px; font-weight: 700; color: var(--black); }
-    .contact-value a { color: var(--black); text-decoration: none; }
-    .contact-value a:hover { color: var(--yellow); }
-    .contact-note { font-size: 13px; color: #888; margin-top: 4px; }
-    .cta-card { background: var(--black); border-radius: 20px; padding: 40px; text-align: center; max-width: 700px; margin: 0 auto; }
-    .cta-card p { color: rgba(255,255,255,0.7); font-size: 15px; margin-bottom: 24px; }
-    .cta-card .btn-yellow { display: inline-block; }
-  </style>
-  <script src="cookie.js?v=20260418"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – Taxi Freising</title>
+<meta name="description" content="Taxi Freising, Kontakt. 24/7 erreichbar. Tel: 0151 4162 0000">
+<link rel="canonical" href="https://taxifreising.de/kontakt.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Taxi Freising"><meta property="og:title" content="Kontakt – Taxi Freising"><meta property="og:description" content="Taxi Freising, Kontakt. 24/7 erreichbar. Tel: 0151 4162 0000"><meta property="og:url" content="https://taxifreising.de/kontakt.html"><meta property="og:image" content="https://taxifreising.de/images/teilen.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=041b8ddc">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TaxiService", "@id": "https://taxifreising.de/#taxi", "name": "Taxi Freising", "legalName": "N & N Taxi GbR", "url": "https://taxifreising.de/", "logo": "https://taxifreising.de/images/logo.png", "image": "https://taxifreising.de/images/teilen.jpg", "telephone": "+4915141620000", "email": "osman@taxifreising.de", "address": {"@type": "PostalAddress", "streetAddress": "Eisvogelweg 2", "postalCode": "85356", "addressLocality": "Freising", "addressCountry": "DE"}, "areaServed": ["Freising", "Flughafen München", "Landkreis Freising", "Landkreis Erding", "München"], "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}}</script>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <a href="index.html" class="logo-link">
-      <img src="images/logo.png" alt="Taxi Freising" class="logo-img">
-    </a>
-    <nav class="main-nav">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-        <li><a href="index.html#vorteile">Vorteile</a></li>
-        <li><a href="leistungen.html">Leistungen</a></li>
-        <li><a href="preise.html">Tarife</a></li>
-        <li><a href="kontakt.html" class="active">Kontakt</a></li>
-      </ul>
-    </nav>
-    <div class="header-cta">
-      <div class="header-divider"></div>
-      <a href="anfrage.html" class="btn-book-header">
-        <span>🚖</span> Jetzt buchen
-      </a>
-    </div>
-    <button class="mobile-toggle" onclick="document.querySelector('.main-nav').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<div class="page-hero">
-  <div class="section-label">KONTAKT</div>
-  <h1>So erreichen Sie <span class="accent">uns</span></h1>
-  <p>Wir sind 24/7 für Sie erreichbar – rund um die Uhr.</p>
+<!-- Erzeugt mit tools/build.py, Änderungen bitte dort -->
+<div class="tf" id="top">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="nav"><div class="wrap">
+<a href="index.html" aria-label="Taxi Freising, Startseite" style="display:block;flex:none"><img src="images/logo.webp" alt="Freising Taxi Logo" width="163" height="200" style="height:62px;width:auto"></a>
+<nav id="menue" aria-label="Hauptnavigation"><a href="flughafentransfer.html">Flughafentransfer</a><a href="preise.html">Tarife</a><a href="fuhrpark.html">Fahrzeuge</a><a href="leistungen.html">Leistungen</a><a href="kontakt.html" aria-current=page>Kontakt</a></nav>
+<a class="btn o tel" href="tel:+4915141620000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>0151 4162 0000</a>
+<a class="btn y" href="index.html#buchen">Fahrt buchen</a>
+<button type="button" class="mn" aria-label="Menü" aria-expanded="false" aria-controls="menue"><svg class="auf" aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg><svg class="zu" aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+</div></header>
+<main id="inhalt">
+<section class="kopf"><div class="wrap"><h1>So erreichen Sie uns</h1><p class="lead">Rund um die Uhr, auch an Feiertagen.</p></div></section><section style="padding-top:36px"><div class="wrap"><div class="kon">
+<div class="tel"><div><h2>Am schnellsten per Telefon</h2><p style="margin-top:10px;max-width:44ch">Für Sofortfahrten und kurzfristige Bestellungen rufen Sie bitte an.</p></div><div><a class="nr" href="tel:+4915141620000">0151 4162 0000</a><div class="reihe" style="margin-top:24px"><a class="btn k" href="https://wa.me/4915141620000" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg>WhatsApp schreiben</a></div></div></div>
+<div><dl><div><dt>Firma</dt><dd>N &amp; N Taxi GbR</dd></div><div><dt>Adresse</dt><dd>Eisvogelweg 2<br>85356 Freising</dd></div><div><dt>E-Mail</dt><dd><a href="mailto:osman@taxifreising.de">osman@taxifreising.de</a></dd></div><div><dt>Antwort per E-Mail</dt><dd>innerhalb von 30 Minuten</dd></div></dl></div>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div style="background:#fff;border-radius:14px;padding:12px 16px;width:max-content;height:max-content"><img src="images/logo.webp" alt="Freising Taxi" width="163" height="200" style="height:92px;width:auto" loading="lazy"></div>
+<ul><li><a href="flughafentransfer.html">Flughafentransfer</a></li><li><a href="preise.html">Tarife</a></li><li><a href="fuhrpark.html">Fahrzeuge</a></li><li><a href="leistungen.html">Leistungen</a></li></ul>
+<ul><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li></ul>
+<p style="font-size:15px;line-height:1.55">N &amp; N Taxi GbR<br>Eisvogelweg 2, 85356 Freising<br><br>© 2026 N &amp; N Taxi GbR</p>
+</div></footer>
+<div class="bar"><a class="btn o" href="tel:+4915141620000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Anruf</a><a class="btn o" href="https://wa.me/4915141620000" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg>Chat</a><a class="btn y" href="index.html#buchen">Fahrt buchen</a></div>
 </div>
-
-<section class="content-section">
-  <div class="container">
-
-    <div class="card" style="margin-bottom: 24px;">
-      <h2 style="font-size: 22px; font-weight: 800; color: var(--black); margin-bottom: 8px;">N &amp; N Taxi GbR</h2>
-      <p style="font-size: 14px; color: #888; margin-bottom: 24px;">Ihr zuverlässiger Taxiservice in Freising und Umgebung</p>
-
-      <div class="contact-row">
-        <div class="contact-icon">📍</div>
-        <div>
-          <div class="contact-label">Adresse</div>
-          <div class="contact-value" style="font-size: 17px;">Eisvogelweg 2<br>85356 Freising</div>
-        </div>
-      </div>
-
-      <div class="contact-row">
-        <div class="contact-icon">📞</div>
-        <div>
-          <div class="contact-label">Telefon</div>
-          <div class="contact-value"><a href="tel:+4915141620000">0151 4162 0000</a></div>
-          <div class="contact-note">24/7 erreichbar</div>
-        </div>
-      </div>
-
-      <div class="contact-row">
-        <div class="contact-icon">✉️</div>
-        <div>
-          <div class="contact-label">E-Mail</div>
-          <div class="contact-value"><a href="mailto:osman@taxifreising.de">osman@taxifreising.de</a></div>
-          <div class="contact-note">Antwort innerhalb von 30 Minuten</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cta-card">
-      <div class="section-label" style="color: var(--yellow);">JETZT BUCHEN</div>
-      <h3 style="font-size: 24px; font-weight: 800; color: var(--white); margin: 12px 0 16px;">Fahrt online anfragen</h3>
-      <p>Schnell und einfach – füllen Sie unser Formular aus und wir melden uns mit einem Festpreisangebot.</p>
-      <a href="anfrage.html" class="btn-yellow">Anfrage senden →</a>
-    </div>
-
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <span>🚖</span>
-          <div><strong>Taxi</strong> Freising</div>
-        </div>
-        <p>N &amp; N Taxi GbR<br>Eisvogelweg 2<br>85356 Freising</p>
-        <div class="footer-contact">
-          <a href="tel:+4915141620000">📞 0151 4162 0000</a>
-          <a href="mailto:osman@taxifreising.de">✉️ osman@taxifreising.de</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="leistungen.html">Leistungen</a></li>
-          <li><a href="preise.html">Tarife</a></li>
-          <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Leistungen</h4>
-        <ul>
-          <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-          <li><a href="leistungen.html">Kombi-Fahrzeug</a></li>
-          <li><a href="leistungen.html">Grossraum-Taxi</a></li>
-          <li><a href="leistungen.html">Kurierfahrten</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Rechtliches</h4>
-        <ul>
-          <li><a href="impressum.html">Impressum</a></li>
-          <li><a href="datenschutz.html">Datenschutz</a></li>
-          <li><a href="agb.html">AGB</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Taxi Freising – N &amp; N Taxi GbR. Alle Rechte vorbehalten.</p>
-    </div>
-  </div>
-</footer>
-
-<script src="app.js"></script>
+<script src="site.js?v=041b8ddc"></script>
 </body>
 </html>

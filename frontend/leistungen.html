@@ -1,194 +1,50 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leistungen – Taxi Freising</title>
-  <meta name="description" content="Unsere Leistungen: Flughafentransfer, Kombi-Taxi, Grossraum-Taxi, Kurierfahrten, Lotsendienst, Starthilfe.">
-  <link rel="stylesheet" href="styles.css?v=20260418">
-  <style>
-    .page-hero { background: var(--black); padding: 120px 0 48px; text-align: center; }
-    .page-hero h1 { font-size: clamp(28px,4vw,44px); font-weight: 800; color: var(--white); }
-    .page-hero p { color: rgba(255,255,255,0.6); font-size: 16px; margin-top: 10px; }
-    .content-section { padding: 60px 0 80px; background: var(--gray); }
-    .leistung-card {
-      background: var(--white);
-      border-radius: 20px;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
-      overflow: hidden;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: stretch;
-    }
-    .leistung-icon {
-      background: var(--black);
-      color: var(--yellow);
-      padding: 32px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 40px;
-      min-width: 100px;
-      flex-shrink: 0;
-    }
-    .leistung-body { padding: 32px 36px; }
-    .leistung-body h2 { font-size: 20px; font-weight: 800; color: var(--black); margin-bottom: 12px; }
-    .leistung-body p { color: #555; line-height: 1.8; font-size: 15px; }
-    .leistung-body p + p { margin-top: 10px; }
-    .leistung-body a { color: var(--yellow); font-weight: 600; text-decoration: none; display: inline-block; margin-top: 14px; }
-    .leistung-body a:hover { text-decoration: underline; }
-    @media (max-width: 600px) {
-      .leistung-card { flex-direction: column; }
-      .leistung-icon { min-width: unset; padding: 24px; }
-    }
-  </style>
-  <script src="cookie.js?v=20260418"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leistungen – Taxi Freising</title>
+<meta name="description" content="Unsere Leistungen: Flughafentransfer, Krankenfahrten, Ausflüge, Stadion und Konzerte, Messe, Gruppen, Ski-Transfer und Kurierfahrten.">
+<link rel="canonical" href="https://taxifreising.de/leistungen.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Taxi Freising"><meta property="og:title" content="Leistungen – Taxi Freising"><meta property="og:description" content="Unsere Leistungen: Flughafentransfer, Krankenfahrten, Ausflüge, Stadion und Konzerte, Messe, Gruppen, Ski-Transfer und Kurierfahrten."><meta property="og:url" content="https://taxifreising.de/leistungen.html"><meta property="og:image" content="https://taxifreising.de/images/teilen.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=041b8ddc">
 </head>
 <body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <a href="index.html" class="logo-link">
-      <img src="images/logo.png" alt="Taxi Freising" class="logo-img">
-    </a>
-    <nav class="main-nav">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-        <li><a href="index.html#vorteile">Vorteile</a></li>
-        <li><a href="leistungen.html" class="active">Leistungen</a></li>
-        <li><a href="preise.html">Tarife</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-      </ul>
-    </nav>
-    <div class="header-cta">
-      <div class="header-divider"></div>
-      <a href="anfrage.html" class="btn-book-header">
-        <span>🚖</span> Jetzt buchen
-      </a>
-    </div>
-    <button class="mobile-toggle" onclick="document.querySelector('.main-nav').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<div class="page-hero">
-  <div class="section-label">LEISTUNGEN</div>
-  <h1>Was wir für Sie <span class="accent">tun</span></h1>
-  <p>Alles aus einer Hand – zuverlässig, pünktlich, komfortabel.</p>
+<!-- Erzeugt mit tools/build.py, Änderungen bitte dort -->
+<div class="tf" id="top">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="nav"><div class="wrap">
+<a href="index.html" aria-label="Taxi Freising, Startseite" style="display:block;flex:none"><img src="images/logo.webp" alt="Freising Taxi Logo" width="163" height="200" style="height:62px;width:auto"></a>
+<nav id="menue" aria-label="Hauptnavigation"><a href="flughafentransfer.html">Flughafentransfer</a><a href="preise.html">Tarife</a><a href="fuhrpark.html">Fahrzeuge</a><a href="leistungen.html" aria-current=page>Leistungen</a><a href="kontakt.html">Kontakt</a></nav>
+<a class="btn o tel" href="tel:+4915141620000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>0151 4162 0000</a>
+<a class="btn y" href="index.html#buchen">Fahrt buchen</a>
+<button type="button" class="mn" aria-label="Menü" aria-expanded="false" aria-controls="menue"><svg class="auf" aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg><svg class="zu" aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+</div></header>
+<main id="inhalt">
+<section class="kopf"><div class="wrap"><h1>Was wir für Sie tun</h1><p class="lead">Zum Terminal, in die Klinik, ins Stadion oder in die Berge. Rund um die Uhr.</p></div></section><section class="sec"><div class="wrap"><div class="dienst">
+<article class="a" id="flughafentransfer"><img src="images/abflug.webp" alt="Reisender mit Koffer in einer Flughafenhalle"><div><h2>Flughafentransfer</h2><p>Keine Parkplatzsuche, kein Kofferschleppen, kein Umsteigen. Wir holen Sie zu Hause ab und bringen Sie bequem zum Flughafen. Gepäckservice und Kindersitze gehören dazu.</p><a href="flughafentransfer.html">Mehr zum Flughafentransfer</a></div></article>
+<article class="b" id="krankenfahrten"><img src="images/krankenfahrt.webp" alt="Fahrer schiebt eine Dame im Rollstuhl zum Großraumtaxi"><div><h2>Krankenfahrten</h2><p>Sitzend zu Klinik, Arzt, Dialyse oder Reha. Der Faltrollstuhl fährt mit. Mit Berufsgenossenschaften und privaten Versicherungen rechnen wir direkt ab, sonst bekommen Sie eine Quittung.</p></div></article>
+<article class="b" id="ausfluege"><img src="images/ausflug.webp" alt="Taxi an einem Bergsee, eine Familie macht einen Ausflug" loading="lazy"><div><h2>Ausflüge</h2><p>Neuschwanstein, Königssee, Chiemsee oder Salzburg. Ihr Fahrer wartet vor Ort und bringt Sie zurück, zum vorher vereinbarten Preis.</p></div></article>
+<article class="a" id="stadion"><img src="images/stadion.webp" alt="Fahrgäste steigen vor der beleuchteten Allianz Arena in ein Großraumtaxi" loading="lazy"><div><h2>Stadion und Konzerte</h2><p>Allianz Arena, Olympiapark oder SAP Garden: Hin- und Rückfahrt vorab gebucht, mit festem Treffpunkt nach dem Ende. Kein Warten am überfüllten Taxistand.</p></div></article>
+<article class="a" id="messe"><img src="images/messe.webp" alt="Drei Taxis vor dem Eingang der Messe München" loading="lazy"><div><h2>Messe und Business</h2><p>Vom Terminal direkt zum Messeeingang, für Teams auch mit mehreren Fahrzeugen. Ihre Gäste holen wir mit Namensschild ab, die Rechnung geht an die Firma.</p></div></article>
+<article class="b" id="gruppen"><img src="images/feier.webp" alt="Gäste einer Feier steigen vor einem Hotel in ein Großraumtaxi" loading="lazy"><div><h2>Gruppen und Feiern</h2><p>Hochzeit, Firmenfeier oder Verein: bis zu 8 Personen pro Großraumtaxi, bei Bedarf mehrere Wagen zur gleichen Zeit.</p></div></article>
+<article class="c gelb" id="ski"><div><h2>Ski-Transfer</h2><p>Kitzbühel, Ischgl oder Sölden: vom Flughafen direkt vor Ihr Hotel, mit Platz für Ski und Snowboard.</p></div></article>
+<article class="c" id="kurier"><div><h2>Kurierfahrten</h2><p>Dokumente, Ersatzteile, Medikamente oder vergessenes Gepäck. Direkt gefahren, noch am selben Tag.</p></div></article>
+<article class="c blau" id="kinder"><div><h2>Mit Kindern</h2><p>Babyschale, Kindersitz oder Sitzerhöhung sind kostenlos und schon eingebaut, wenn wir kommen.</p></div></article>
 </div>
-
-<section class="content-section">
-  <div class="container" style="max-width: 880px;">
-
-    <div class="leistung-card">
-      <div class="leistung-icon">✈️</div>
-      <div class="leistung-body">
-        <h2>Flughafentransfer</h2>
-        <p>Beginnen Sie Ihren Urlaub erholsam – wir helfen Ihnen dabei. Keine lästige Parkplatzsuche, kein schweres Kofferschleppen, kein Umsteigen. Wir holen Sie von Zuhause ab und bringen Sie bequem zum Flughafen.</p>
-        <p>Gepäckservice und Kindersitze sind bei uns selbstverständlich.</p>
-        <a href="flughafentransfer.html">Mehr über Flughafentransfer →</a>
-      </div>
-    </div>
-
-    <div class="leistung-card">
-      <div class="leistung-icon">🚗</div>
-      <div class="leistung-body">
-        <h2>Kombi Fahrzeug</h2>
-        <p>Haben Sie viel Gepäck, einen kleinen Umzug, große Kisten oder nur zu viel eingekauft? Dann ist das Kombi-Taxi genau das richtige Fahrzeug für Sie.</p>
-        <p>Geben Sie bei Ihrer Bestellung Ihren Fahrzeugwunsch an und wir führen umgehend Ihren Auftrag aus.</p>
-      </div>
-    </div>
-
-    <div class="leistung-card">
-      <div class="leistung-icon">🚐</div>
-      <div class="leistung-body">
-        <h2>Grossraum-Taxi</h2>
-        <p>Das Großraum-Taxi bietet Platz für kleine Gruppen oder große Familien. Bis zu 8 Fahrgäste können befördert werden.</p>
-        <p>Rufen Sie frühzeitig unter <strong>0151 4162 0000</strong> an und geben Sie Ihre Bestellung auf, ansonsten könnte es zu längeren Wartezeiten kommen.</p>
-      </div>
-    </div>
-
-    <div class="leistung-card">
-      <div class="leistung-icon">📦</div>
-      <div class="leistung-body">
-        <h2>Kurierfahrten</h2>
-        <p>Ersatzteile, Werkstücke, Medikamente, Dokumente und sonstige Waren – wir fahren rund um die Uhr, auch auf direkten Anruf, egal wie weit.</p>
-      </div>
-    </div>
-
-    <div class="leistung-card">
-      <div class="leistung-icon">🗺️</div>
-      <div class="leistung-body">
-        <h2>Lotsendienst</h2>
-        <p>Sie haben einen dringenden Termin, finden aber Ihre Zieladresse nicht? Kein Problem – rufen Sie unter <strong>0151 4162 0000</strong> an. Wir lotsen Sie gerne durch die Stadt.</p>
-      </div>
-    </div>
-
-    <div class="leistung-card">
-      <div class="leistung-icon">🔋</div>
-      <div class="leistung-body">
-        <h2>Starthilfe</h2>
-        <p>Springt Ihr Fahrzeug nicht an? Ein kundiger Kollege kommt mit einem Startkabel – in wenigen Minuten ist Ihr Auto wieder fahrbereit.</p>
-      </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 16px;">
-      <a href="anfrage.html" class="btn-yellow">Jetzt anfragen →</a>
-    </div>
-
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <span>🚖</span>
-          <div><strong>Taxi</strong> Freising</div>
-        </div>
-        <p>N &amp; N Taxi GbR<br>Eisvogelweg 2<br>85356 Freising</p>
-        <div class="footer-contact">
-          <a href="tel:+4915141620000">📞 0151 4162 0000</a>
-          <a href="mailto:osman@taxifreising.de">✉️ osman@taxifreising.de</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="leistungen.html">Leistungen</a></li>
-          <li><a href="preise.html">Tarife</a></li>
-          <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Leistungen</h4>
-        <ul>
-          <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-          <li><a href="leistungen.html">Kombi-Fahrzeug</a></li>
-          <li><a href="leistungen.html">Grossraum-Taxi</a></li>
-          <li><a href="leistungen.html">Kurierfahrten</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Rechtliches</h4>
-        <ul>
-          <li><a href="impressum.html">Impressum</a></li>
-          <li><a href="datenschutz.html">Datenschutz</a></li>
-          <li><a href="agb.html">AGB</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Taxi Freising – N &amp; N Taxi GbR. Alle Rechte vorbehalten.</p>
-    </div>
-  </div>
-</footer>
-
-<script src="app.js"></script>
+<div class="reihe" style="margin-top:36px"><a class="btn k" href="tel:+4915141620000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>0151 4162 0000</a><a class="btn o" href="https://wa.me/4915141620000" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg>WhatsApp</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div style="background:#fff;border-radius:14px;padding:12px 16px;width:max-content;height:max-content"><img src="images/logo.webp" alt="Freising Taxi" width="163" height="200" style="height:92px;width:auto" loading="lazy"></div>
+<ul><li><a href="flughafentransfer.html">Flughafentransfer</a></li><li><a href="preise.html">Tarife</a></li><li><a href="fuhrpark.html">Fahrzeuge</a></li><li><a href="leistungen.html">Leistungen</a></li></ul>
+<ul><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li></ul>
+<p style="font-size:15px;line-height:1.55">N &amp; N Taxi GbR<br>Eisvogelweg 2, 85356 Freising<br><br>© 2026 N &amp; N Taxi GbR</p>
+</div></footer>
+<div class="bar"><a class="btn o" href="tel:+4915141620000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Anruf</a><a class="btn o" href="https://wa.me/4915141620000" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg>Chat</a><a class="btn y" href="index.html#buchen">Fahrt buchen</a></div>
+</div>
+<script src="site.js?v=041b8ddc"></script>
 </body>
 </html>

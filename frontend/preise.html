@@ -1,208 +1,49 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tarife – Taxi Freising</title>
-  <meta name="description" content="Taxitarife Freising – Grundpreise und Festpreise. Mindestfahrpreis 5,70€, Kilometerpreis 2,50€.">
-  <link rel="stylesheet" href="styles.css?v=20260418">
-  <style>
-    .page-hero { background: var(--black); padding: 120px 0 48px; text-align: center; }
-    .page-hero h1 { font-size: clamp(28px,4vw,44px); font-weight: 800; color: var(--white); }
-    .page-hero p { color: rgba(255,255,255,0.6); font-size: 16px; margin-top: 10px; }
-    .content-section { padding: 60px 0 80px; background: var(--gray); }
-    .card { background: var(--white); border-radius: 20px; box-shadow: 0 8px 40px rgba(0,0,0,0.08); padding: 40px; margin-bottom: 24px; max-width: 800px; margin-left: auto; margin-right: auto; }
-    .price-table { width: 100%; border-collapse: collapse; }
-    .price-table tr { border-bottom: 1.5px solid #f0f0f0; }
-    .price-table tr:last-child { border-bottom: none; }
-    .price-table td { padding: 16px 0; font-size: 15px; color: var(--text); }
-    .price-table td:last-child { text-align: right; font-weight: 800; font-size: 20px; color: var(--yellow); }
-    .price-table .sub-row td { padding: 0 0 14px; font-size: 12px; color: #999; }
-    .table-title { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); margin: 32px 0 20px; }
-    .table-title:first-child { margin-top: 0; }
-    .include-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 12px; margin-top: 8px; }
-    .include-item { display: flex; align-items: center; gap: 12px; background: #f0fdf4; border-radius: 12px; padding: 14px 16px; }
-    .include-check { width: 28px; height: 28px; background: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 700; flex-shrink: 0; }
-    .include-item span { font-size: 14px; color: #15803d; font-weight: 600; }
-    .fern-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .fern-table thead tr { background: var(--black); color: var(--white); }
-    .fern-table thead td { padding: 12px 16px; font-weight: 700; font-size: 13px; }
-    .fern-table tbody tr:nth-child(even) { background: #fafafa; }
-    .fern-table tbody td { padding: 10px 16px; border-bottom: 1px solid #f0f0f0; color: #444; }
-    .fern-table tbody td:last-child { text-align: right; font-weight: 700; color: var(--yellow); }
-    .note-box { background: #fafafa; border-radius: 12px; padding: 16px 20px; margin-top: 20px; font-size: 13px; color: #777; line-height: 1.7; }
-  </style>
-  <script src="cookie.js?v=20260418"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarife – Taxi Freising</title>
+<meta name="description" content="Taxitarife Freising: Grundpreise und Festpreise. Mindestfahrpreis 5,90 €, Kilometerpreis ab 2,50 €.">
+<link rel="canonical" href="https://taxifreising.de/preise.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Taxi Freising"><meta property="og:title" content="Tarife – Taxi Freising"><meta property="og:description" content="Taxitarife Freising: Grundpreise und Festpreise. Mindestfahrpreis 5,90 €, Kilometerpreis ab 2,50 €."><meta property="og:url" content="https://taxifreising.de/preise.html"><meta property="og:image" content="https://taxifreising.de/images/teilen.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=041b8ddc">
 </head>
 <body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <a href="index.html" class="logo-link">
-      <img src="images/logo.png" alt="Taxi Freising" class="logo-img">
-    </a>
-    <nav class="main-nav">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-        <li><a href="index.html#vorteile">Vorteile</a></li>
-        <li><a href="leistungen.html">Leistungen</a></li>
-        <li><a href="preise.html" class="active">Tarife</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
-      </ul>
-    </nav>
-    <div class="header-cta">
-      <div class="header-divider"></div>
-      <a href="anfrage.html" class="btn-book-header">
-        <span>🚖</span> Jetzt buchen
-      </a>
-    </div>
-    <button class="mobile-toggle" onclick="document.querySelector('.main-nav').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<div class="page-hero">
-  <div class="section-label">TARIFE</div>
-  <h1>Transparente <span class="accent">Preise</span></h1>
-  <p>Keine versteckten Kosten – faire Festpreise für alle Strecken.</p>
+<!-- Erzeugt mit tools/build.py, Änderungen bitte dort -->
+<div class="tf" id="top">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="nav"><div class="wrap">
+<a href="index.html" aria-label="Taxi Freising, Startseite" style="display:block;flex:none"><img src="images/logo.webp" alt="Freising Taxi Logo" width="163" height="200" style="height:62px;width:auto"></a>
+<nav id="menue" aria-label="Hauptnavigation"><a href="flughafentransfer.html">Flughafentransfer</a><a href="preise.html" aria-current=page>Tarife</a><a href="fuhrpark.html">Fahrzeuge</a><a href="leistungen.html">Leistungen</a><a href="kontakt.html">Kontakt</a></nav>
+<a class="btn o tel" href="tel:+4915141620000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>0151 4162 0000</a>
+<a class="btn y" href="index.html#buchen">Fahrt buchen</a>
+<button type="button" class="mn" aria-label="Menü" aria-expanded="false" aria-controls="menue"><svg class="auf" aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg><svg class="zu" aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+</div></header>
+<main id="inhalt">
+<section class="kopf"><div class="wrap"><h1>Unsere Tarife</h1><p class="lead">Bei Vorbestellung nennen wir Ihnen vorher einen Festpreis. Für Fahrten ohne Vorbestellung gilt der Taxitarif des Landkreises Freising.</p></div></section><div class="wrap"><dl class="tar">
+<div><dt>Mindestfahrpreis</dt><dd>5,90 €</dd></div><div><dt>je km bis 7 km</dt><dd>2,70 €</dd></div><div><dt>je km ab 7 km</dt><dd>2,50 €</dd></div><div><dt>Wartezeit je Stunde</dt><dd>39,00 €</dd></div><div><dt>einmalig ab 5 Personen</dt><dd>10,00 €</dd></div><div><dt>Fahrräder, pauschal</dt><dd>7,50 €</dd></div>
+</dl><p class="klein" style="margin-top:22px;max-width:86ch">Stand Juni 2026, Taxitarifordnung des Landkreises Freising. Die Wartezeit gilt auch im Stau.</p></div><section class="sec"><div class="wrap"><h2>Feste Preise</h2><p class="lead" style="margin-top:14px">Diese drei Strecken kosten in beide Richtungen immer gleich viel.</p>
+<div class="fest"><div class="bab"><span>Flughafen und Messe</span><b>90 €</b></div><div class="bab"><span>Flughafen und Hauptbahnhof</span><b>96 €</b></div><div class="bab"><span>Messe und Hauptbahnhof</span><b>41 €</b></div></div>
+<p class="klein" style="margin-top:16px">Ab der fünften Person kommen einmalig 10 € dazu.</p></div></section><section class="sec"><div class="wrap"><h2>Andere Strecken ausrechnen</h2><div class="duo">
+<div class="plan"><svg class="map" viewBox="0 0 640 559" role="img" aria-label="Karte der Fahrstrecken rund um Freising. Die gewählte Strecke ist gelb markiert."><path class="r" d="M285 212L284 213L285 217L282 222L280 224L278 234L282 235L285 236L285 239L286 249L282 256L282 263L286 264L287 265L290 265L290 268L299 267L307 267L308 268L309 272L311 273L321 272L320 268L321 268L321 266"/><path class="r" d="M285 212L284 213L283 211L295 206L303 204L308 201L314 200L315 201L314 202L314 201L318 198L332 195L341 189L358 175L373 173L384 165L394 162L403 158L421 144L422 143L426 141L429 138L430 136L427 134L428 131"/><path class="r" d="M285 212L284 213L283 211L289 209L293 215L295 216L301 212L307 212L315 238L320 242L335 241L340 242L361 240L366 242L369 247L367 267L369 275L374 283L387 295L390 299L391 305L391 310L387 318L388 327L387 331L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 249L282 256L281 266L278 278L275 285L273 292L285 301L287 298L289 299L286 306"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L278 256L273 269L265 276L257 285L251 288L250 287L252 287L247 295L245 305L243 305L239 301L227 302L226 299L223 297L222 302"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L279 255L271 270L265 276L259 283L254 287L247 289L226 291L212 295L203 300L161 330L158 330L159 333L151 338L147 342L147 345L150 350L146 356L149 357L149 356L151 357"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L229 290L215 294L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 347L211 370L211 377L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="r" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L271 270L252 288L224 291L207 297L150 338L132 358L127 370L124 382L55 375L56 379"/><path class="r" d="M285 212L283 211L289 209L295 216L301 212L307 212L312 228L321 224L350 221L369 217L408 199L430 184L446 167L489 95L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><path class="r" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L283 269L281 267L281 264L282 257L286 249L285 239L285 236L282 235L279 234L278 233L280 224L282 222L284 218L282 217L280 212L286 210L286 211L285 212"/><path class="r" d="M321 266L320 266L321 271L321 272L342 269L346 262L349 261L366 258L368 259L368 262L368 261L369 247L373 237L374 232L372 218L373 216L402 203L419 193L435 180L451 160L453 159L449 151L443 144L445 137L442 138L434 138L432 135L430 136L427 134L428 131"/><path class="r" d="M321 266L320 266L321 272L342 269L348 261L365 258L367 259L368 270L370 278L375 284L387 294L390 299L391 304L391 310L387 318L387 330L385 334L377 341L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="r" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L191 310L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="r" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L207 297L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="r" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L206 347L211 370L211 378L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="r" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L280 269L275 268L273 269L265 276L259 282L257 285L251 288L250 288L250 287L251 286L252 287L247 295L245 305L243 305L239 301L234 301L227 302L226 299L223 297L222 297L222 302"/><path class="r" d="M321 266L320 271L311 272L310 272L308 267L306 266L280 269L273 268L265 276L258 284L253 287L246 289L232 290L223 291L214 294L206 298L152 337L143 344L136 352L130 362L126 373L124 383L123 381L55 375L56 379L56 379"/><path class="r" d="M321 266L321 272L342 269L349 261L366 258L368 262L369 247L374 232L372 218L414 196L439 175L453 157L488 96L498 90L514 86L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><path class="c" data-w="fs-muc" pathLength="1" d="M285 212L284 213L285 217L282 222L280 224L278 234L282 235L285 236L285 239L286 249L282 256L282 263L286 264L287 265L290 265L290 268L299 267L307 267L308 268L309 272L311 273L321 272L320 268L321 268L321 266"/><path class="a" data-w="fs-muc" pathLength="1" d="M285 212L284 213L285 217L282 222L280 224L278 234L282 235L285 236L285 239L286 249L282 256L282 263L286 264L287 265L290 265L290 268L299 267L307 267L308 268L309 272L311 273L321 272L320 268L321 268L321 266"/><path class="c" data-w="fs-moo" pathLength="1" d="M285 212L284 213L283 211L295 206L303 204L308 201L314 200L315 201L314 202L314 201L318 198L332 195L341 189L358 175L373 173L384 165L394 162L403 158L421 144L422 143L426 141L429 138L430 136L427 134L428 131"/><path class="a" data-w="fs-moo" pathLength="1" d="M285 212L284 213L283 211L295 206L303 204L308 201L314 200L315 201L314 202L314 201L318 198L332 195L341 189L358 175L373 173L384 165L394 162L403 158L421 144L422 143L426 141L429 138L430 136L427 134L428 131"/><path class="c" data-w="fs-erd" pathLength="1" d="M285 212L284 213L283 211L289 209L293 215L295 216L301 212L307 212L315 238L320 242L335 241L340 242L361 240L366 242L369 247L367 267L369 275L374 283L387 295L390 299L391 305L391 310L387 318L388 327L387 331L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="a" data-w="fs-erd" pathLength="1" d="M285 212L284 213L283 211L289 209L293 215L295 216L301 212L307 212L315 238L320 242L335 241L340 242L361 240L366 242L369 247L367 267L369 275L374 283L387 295L390 299L391 305L391 310L387 318L388 327L387 331L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="c" data-w="fs-hbm" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 249L282 256L281 266L278 278L275 285L273 292L285 301L287 298L289 299L286 306"/><path class="a" data-w="fs-hbm" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 249L282 256L281 266L278 278L275 285L273 292L285 301L287 298L289 299L286 306"/><path class="c" data-w="fs-neu" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L278 256L273 269L265 276L257 285L251 288L250 287L252 287L247 295L245 305L243 305L239 301L227 302L226 299L223 297L222 302"/><path class="a" data-w="fs-neu" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L278 256L273 269L265 276L257 285L251 288L250 287L252 287L247 295L245 305L243 305L239 301L227 302L226 299L223 297L222 302"/><path class="c" data-w="fs-ush" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L279 255L271 270L265 276L259 283L254 287L247 289L226 291L212 295L203 300L161 330L158 330L159 333L151 338L147 342L147 345L150 350L146 356L149 357L149 356L151 357"/><path class="a" data-w="fs-ush" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L279 255L271 270L265 276L259 283L254 287L247 289L226 291L212 295L203 300L161 330L158 330L159 333L151 338L147 342L147 345L150 350L146 356L149 357L149 356L151 357"/><path class="c" data-w="fs-are" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="a" data-w="fs-are" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="c" data-w="fs-mes" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L229 290L215 294L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="a" data-w="fs-mes" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L229 290L215 294L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="c" data-w="fs-hbf" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 347L211 370L211 377L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="a" data-w="fs-hbf" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L273 269L259 283L248 289L230 290L216 293L191 308L206 347L211 370L211 377L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="c" data-w="fs-dac" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L271 270L252 288L224 291L207 297L150 338L132 358L127 370L124 382L55 375L56 379"/><path class="a" data-w="fs-dac" pathLength="1" d="M285 212L284 213L285 217L280 224L278 234L285 236L286 244L271 270L252 288L224 291L207 297L150 338L132 358L127 370L124 382L55 375L56 379"/><path class="c" data-w="fs-lan" pathLength="1" d="M285 212L283 211L289 209L295 216L301 212L307 212L312 228L321 224L350 221L369 217L408 199L430 184L446 167L489 95L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><path class="a" data-w="fs-lan" pathLength="1" d="M285 212L283 211L289 209L295 216L301 212L307 212L312 228L321 224L350 221L369 217L408 199L430 184L446 167L489 95L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><path class="c" data-w="muc-fs" pathLength="1" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L283 269L281 267L281 264L282 257L286 249L285 239L285 236L282 235L279 234L278 233L280 224L282 222L284 218L282 217L280 212L286 210L286 211L285 212"/><path class="a" data-w="muc-fs" pathLength="1" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L283 269L281 267L281 264L282 257L286 249L285 239L285 236L282 235L279 234L278 233L280 224L282 222L284 218L282 217L280 212L286 210L286 211L285 212"/><path class="c" data-w="muc-moo" pathLength="1" d="M321 266L320 266L321 271L321 272L342 269L346 262L349 261L366 258L368 259L368 262L368 261L369 247L373 237L374 232L372 218L373 216L402 203L419 193L435 180L451 160L453 159L449 151L443 144L445 137L442 138L434 138L432 135L430 136L427 134L428 131"/><path class="a" data-w="muc-moo" pathLength="1" d="M321 266L320 266L321 271L321 272L342 269L346 262L349 261L366 258L368 259L368 262L368 261L369 247L373 237L374 232L372 218L373 216L402 203L419 193L435 180L451 160L453 159L449 151L443 144L445 137L442 138L434 138L432 135L430 136L427 134L428 131"/><path class="c" data-w="muc-erd" pathLength="1" d="M321 266L320 266L321 272L342 269L348 261L365 258L367 259L368 270L370 278L375 284L387 294L390 299L391 304L391 310L387 318L387 330L385 334L377 341L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="a" data-w="muc-erd" pathLength="1" d="M321 266L320 266L321 272L342 269L348 261L365 258L367 259L368 270L370 278L375 284L387 294L390 299L391 304L391 310L387 318L387 330L385 334L377 341L377 342L378 343L380 342L381 341L387 338L390 335L393 334L394 335L391 338L393 339"/><path class="c" data-w="muc-are" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L191 310L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="a" data-w="muc-are" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L191 310L206 346L211 373L191 434L190 432L196 420L193 420"/><path class="c" data-w="muc-mes" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L207 297L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="a" data-w="muc-mes" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L207 297L191 308L205 345L211 371L210 379L199 411L201 420L222 439L257 454L268 460L282 479L294 501L293 507L242 509L247 508L249 510L249 514"/><path class="c" data-w="muc-hbf" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L206 347L211 370L211 378L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="a" data-w="muc-hbf" pathLength="1" d="M321 266L320 271L311 272L306 266L273 268L253 287L218 292L191 307L206 347L211 370L211 378L185 454L175 462L170 469L156 467L151 468L145 496L143 498L142 506L146 508L145 511L142 511L142 509"/><path class="c" data-w="muc-neu" pathLength="1" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L280 269L275 268L273 269L265 276L259 282L257 285L251 288L250 288L250 287L251 286L252 287L247 295L245 305L243 305L239 301L234 301L227 302L226 299L223 297L222 297L222 302"/><path class="a" data-w="muc-neu" pathLength="1" d="M321 266L320 266L320 271L311 272L310 272L308 267L306 266L280 269L275 268L273 269L265 276L259 282L257 285L251 288L250 288L250 287L251 286L252 287L247 295L245 305L243 305L239 301L234 301L227 302L226 299L223 297L222 297L222 302"/><path class="c" data-w="muc-dac" pathLength="1" d="M321 266L320 271L311 272L310 272L308 267L306 266L280 269L273 268L265 276L258 284L253 287L246 289L232 290L223 291L214 294L206 298L152 337L143 344L136 352L130 362L126 373L124 383L123 381L55 375L56 379L56 379"/><path class="a" data-w="muc-dac" pathLength="1" d="M321 266L320 271L311 272L310 272L308 267L306 266L280 269L273 268L265 276L258 284L253 287L246 289L232 290L223 291L214 294L206 298L152 337L143 344L136 352L130 362L126 373L124 383L123 381L55 375L56 379L56 379"/><path class="c" data-w="muc-lan" pathLength="1" d="M321 266L321 272L342 269L349 261L366 258L368 262L369 247L374 232L372 218L414 196L439 175L453 157L488 96L498 90L514 86L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><path class="a" data-w="muc-lan" pathLength="1" d="M321 266L321 272L342 269L349 261L366 258L368 262L369 247L374 232L372 218L414 196L439 175L453 157L488 96L498 90L514 86L523 81L531 72L535 60L554 54L575 53L585 48L583 45"/><g class="lb" data-o="fs"><circle cx="285" cy="212" r="6"/><text x="272" y="204" text-anchor="end">Freising</text></g><g class="lb" data-o="muc"><circle cx="321" cy="265" r="6"/><text x="335" y="267" text-anchor="start">Flughafen</text></g><g class="lb" data-o="moo"><circle cx="428" cy="131" r="6"/><text x="440" y="125" text-anchor="start">Moosburg</text></g><g class="lb" data-o="erd"><circle cx="394" cy="339" r="6"/><text x="407" y="345" text-anchor="start">Erding</text></g><g class="lb" data-o="hbm"><circle cx="286" cy="306" r="6"/><text x="296" y="326" text-anchor="start">Hallbergmoos</text></g><g class="lb" data-o="neu"><circle cx="222" cy="302" r="6"/><text x="210" y="298" text-anchor="end">Neufahrn</text></g><g class="lb" data-o="ush"><circle cx="151" cy="357" r="6"/><text x="137" y="345" text-anchor="end">Unterschleißheim</text></g><g class="lb" data-o="are"><circle cx="193" cy="420" r="6"/><text x="180" y="425" text-anchor="end">Allianz Arena</text></g><g class="lb" data-o="mes"><circle cx="250" cy="514" r="6"/><text x="264" y="520" text-anchor="start">Messe München</text></g><g class="lb" data-o="hbf"><circle cx="143" cy="509" r="6"/><text x="130" y="515" text-anchor="end">München Hbf</text></g><g class="lb" data-o="dac"><circle cx="57" cy="379" r="6"/><text x="59" y="406" text-anchor="middle">Dachau</text></g><g class="lb" data-o="lan"><circle cx="583" cy="45" r="6"/><text x="569" y="47" text-anchor="end">Landshut</text></g></svg></div>
+<div class="liste">
+<div class="seg" id="ab" style="margin-bottom:8px;background:#DCE5EA" role="group" aria-label="Startpunkt"><button type="button" data-v="fs" class="on" aria-pressed="true">Ab Freising</button><button type="button" data-v="muc" class="" aria-pressed="false">Ab Flughafen</button></div>
+<div id="wege" data-ab="fs"></div>
+<a class="btn k" id="wegbuchen" href="index.html#buchen" style="margin-top:12px">Diese Strecke buchen</a>
+</div></div><p style="margin-top:22px;color:#445766;font-size:16px;max-width:86ch">Preise für bis zu 4 Personen, einfache Fahrt. Den Festpreis für Ihre genaue Adresse sehen Sie bei der Buchung. Weitere Ziele wie Salzburg oder Augsburg stehen unter <a href="flughafentransfer.html#fernziele">Fernfahrten</a>.</p></div></section><section class="sec"><div class="wrap"><h2>Immer inklusive</h2><ul class="ink"><li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>Kindersitze</li><li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>Gepäckservice</li><li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>60 Minuten Wartezeit am Flughafen</li><li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>Namensschild bei der Abholung</li></ul></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div style="background:#fff;border-radius:14px;padding:12px 16px;width:max-content;height:max-content"><img src="images/logo.webp" alt="Freising Taxi" width="163" height="200" style="height:92px;width:auto" loading="lazy"></div>
+<ul><li><a href="flughafentransfer.html">Flughafentransfer</a></li><li><a href="preise.html">Tarife</a></li><li><a href="fuhrpark.html">Fahrzeuge</a></li><li><a href="leistungen.html">Leistungen</a></li></ul>
+<ul><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li></ul>
+<p style="font-size:15px;line-height:1.55">N &amp; N Taxi GbR<br>Eisvogelweg 2, 85356 Freising<br><br>Strecken: © OpenStreetMap-Mitwirkende.<br><br>© 2026 N &amp; N Taxi GbR</p>
+</div></footer>
+<div class="bar"><a class="btn o" href="tel:+4915141620000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,154.8l-47.09-21.11-.18-.08a19.94,19.94,0,0,0-19,1.75,13.08,13.08,0,0,0-1.12.84l-22.31,19c-13-7.05-26.43-20.37-33.49-33.21l19.06-22.66a11.76,11.76,0,0,0,.85-1.15,20,20,0,0,0,1.66-18.83,1.42,1.42,0,0,1-.08-.18L101.2,32A20.06,20.06,0,0,0,80.42,20.15,60.27,60.27,0,0,0,28,80c0,81.61,66.39,148,148,148a60.27,60.27,0,0,0,59.85-52.42A20.06,20.06,0,0,0,224,154.8ZM176,204A124.15,124.15,0,0,1,52,80,36.29,36.29,0,0,1,80.48,44.46l18.82,42L80.14,109.28a12,12,0,0,0-.86,1.16A20,20,0,0,0,78,130.08c9.42,19.28,28.83,38.56,48.31,48A20,20,0,0,0,146,176.63a11.63,11.63,0,0,0,1.11-.85l22.43-19.07,42,18.81A36.29,36.29,0,0,1,176,204Z"/></svg>Anruf</a><a class="btn o" href="https://wa.me/4915141620000" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg>Chat</a><a class="btn y" href="index.html#buchen">Fahrt buchen</a></div>
 </div>
-
-<section class="content-section">
-  <div class="container">
-
-    <div class="card">
-      <p style="color: #666; line-height: 1.9; margin-bottom: 28px;">
-        Wir befördern Sie im Pflichtfahrgebiet der Landkreise Freising, Erding und Landeshauptstadt München – ausschließlich zu den geltenden Taxitarifen!
-      </p>
-
-      <div class="table-title">Grundpreise</div>
-      <table class="price-table">
-        <tr>
-          <td>Mindestfahrpreis</td>
-          <td>5,70 €</td>
-        </tr>
-        <tr class="sub-row">
-          <td colspan="2">Mit Beginn der Fahrt wird die Grundgebühr fällig</td>
-        </tr>
-        <tr>
-          <td>Kilometerpreis</td>
-          <td>2,50 €</td>
-        </tr>
-        <tr class="sub-row">
-          <td colspan="2">Pro gefahrenen Kilometer</td>
-        </tr>
-        <tr>
-          <td>Wartezeit pro Stunde</td>
-          <td>38,00 €</td>
-        </tr>
-        <tr class="sub-row">
-          <td colspan="2">Auch verkehrsbedingt</td>
-        </tr>
-        <tr>
-          <td>Zuschlag ab dem fünften Fahrgast</td>
-          <td>10,00 €</td>
-        </tr>
-        <tr>
-          <td>Zuschlag für die Fahrradmitnahme</td>
-          <td>7,50 €</td>
-        </tr>
-      </table>
-
-      <div class="table-title">Festpreise</div>
-      <table class="price-table">
-        <tr>
-          <td>
-            <div style="font-weight: 700;">Flughafen – Messe</div>
-            <div style="font-size: 12px; color: #999; margin-top: 3px;">Beide Richtungen auf kürzestem Weg</div>
-          </td>
-          <td>90,00 €</td>
-        </tr>
-      </table>
-
-      <div class="note-box">
-        Für weitere Strecken und individuelle Angebote kontaktieren Sie uns bitte direkt. Wir erstellen Ihnen gerne ein maßgeschneidertes Angebot.
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="table-title" style="margin-top: 0;">Was ist inklusive?</div>
-      <div class="include-grid">
-        <div class="include-item">
-          <div class="include-check">✓</div>
-          <span>Kindersitze kostenlos</span>
-        </div>
-        <div class="include-item">
-          <div class="include-check">✓</div>
-          <span>Gepäckservice</span>
-        </div>
-        <div class="include-item">
-          <div class="include-check">✓</div>
-          <span>60 Min. Wartezeit (Flughafen)</span>
-        </div>
-        <div class="include-item">
-          <div class="include-check">✓</div>
-          <span>Namensschild bei Abholung</span>
-        </div>
-      </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 8px;">
-      <a href="anfrage.html" class="btn-yellow">Jetzt Angebot anfordern →</a>
-    </div>
-
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <span>🚖</span>
-          <div><strong>Taxi</strong> Freising</div>
-        </div>
-        <p>N &amp; N Taxi GbR<br>Eisvogelweg 2<br>85356 Freising</p>
-        <div class="footer-contact">
-          <a href="tel:+4915141620000">📞 0151 4162 0000</a>
-          <a href="mailto:osman@taxifreising.de">✉️ osman@taxifreising.de</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="leistungen.html">Leistungen</a></li>
-          <li><a href="preise.html">Tarife</a></li>
-          <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Leistungen</h4>
-        <ul>
-          <li><a href="flughafentransfer.html">Flughafentransfer</a></li>
-          <li><a href="leistungen.html">Kombi-Fahrzeug</a></li>
-          <li><a href="leistungen.html">Grossraum-Taxi</a></li>
-          <li><a href="leistungen.html">Kurierfahrten</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Rechtliches</h4>
-        <ul>
-          <li><a href="impressum.html">Impressum</a></li>
-          <li><a href="datenschutz.html">Datenschutz</a></li>
-          <li><a href="agb.html">AGB</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Taxi Freising – N &amp; N Taxi GbR. Alle Rechte vorbehalten.</p>
-    </div>
-  </div>
-</footer>
-
-<script src="app.js"></script>
+<script src="site.js?v=041b8ddc"></script>
 </body>
 </html>

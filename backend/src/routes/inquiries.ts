@@ -18,6 +18,17 @@ async function sendMail(resend: Resend, params: Parameters<Resend['emails']['sen
   return data;
 }
 
+type Person = { anrede?: string | null; vorname?: string | null; nachname?: string | null };
+function fullName(p: Person): string {
+  return [p.anrede, p.vorname, p.nachname].filter(Boolean).join(' ');
+}
+// Das kurze Formular auf der Startseite fragt keine Anrede ab
+function greeting(p: Person): string {
+  if (p.anrede === 'Frau') return `Sehr geehrte Frau ${p.nachname},`;
+  if (p.anrede === 'Herr') return `Sehr geehrter Herr ${p.nachname},`;
+  return `Guten Tag ${fullName(p)},`;
+}
+
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'info@taxifreising.de';
 const SITE_URL = process.env.SITE_URL || 'http://localhost:4002';
 const API_URL = process.env.API_URL || 'http://localhost:4002';
@@ -203,7 +214,7 @@ router.post('/', async (req, res) => {
 
           ${sectionTitle('Kundendaten')}
           <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin-bottom:28px;">
-            ${dataRow('Name', `${anrede} ${vorname} ${nachname}`)}
+            ${dataRow('Name', `${fullName(req.body)}`)}
             ${dataRow('E-Mail', `<a href="mailto:${email}" style="color:${C.accent};text-decoration:none;">${email}</a>`)}
             ${dataRow('Telefon', `<a href="tel:${phone}" style="color:${C.accent};text-decoration:none;">${phone}</a>`)}
             ${dataRow('Fahrgäste', `${fahrgaeste} Person(en)`)}
@@ -231,7 +242,7 @@ router.post('/', async (req, res) => {
         <tr><td style="padding:16px 28px 28px;">
 
           <p style="font-size:15px;color:${C.gray700};line-height:1.7;margin:0 0 8px;">
-            Sehr geehrte${anrede === 'Frau' ? '' : 'r'} ${anrede} ${nachname},
+            ${greeting(req.body)}
           </p>
           <p style="font-size:14px;color:${C.gray600};line-height:1.7;margin:0 0 28px;">
             wir haben Ihre Anfrage erhalten und bearbeiten diese so schnell wie möglich. In Kürze erhalten Sie von uns ein persönliches Festpreisangebot per E-Mail.
@@ -325,7 +336,7 @@ router.post('/quote/:token', async (req, res) => {
         <tr><td style="padding:16px 28px 28px;">
 
           <p style="font-size:15px;color:${C.gray700};line-height:1.7;margin:0 0 8px;">
-            Sehr geehrte${inq.anrede === 'Frau' ? '' : 'r'} ${inq.anrede} ${inq.nachname},
+            ${greeting(inq)}
           </p>
           <p style="font-size:14px;color:${C.gray600};line-height:1.7;margin:0 0 28px;">
             vielen Dank für Ihre Anfrage. Wir freuen uns, Ihnen folgendes Angebot zu unterbreiten:
@@ -417,7 +428,7 @@ router.post('/confirm/:confirm_token', async (req, res) => {
           <div style="background:${C.gray50};border-radius:12px;padding:24px;margin-bottom:24px;">
             ${sectionTitle('Fahrt- & Kundendaten')}
             <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;">
-              ${dataRow('Kunde', `${inq.anrede} ${inq.vorname} ${inq.nachname}`)}
+              ${dataRow('Kunde', `${fullName(inq)}`)}
               ${dataRow('E-Mail', `<a href="mailto:${inq.email}" style="color:${C.accent};text-decoration:none;">${inq.email}</a>`)}
               ${dataRow('Telefon', `<a href="tel:${inq.phone}" style="color:${C.accent};text-decoration:none;">${inq.phone}</a>`)}
               ${dataRow('Von', inq.abholort)}
@@ -449,7 +460,7 @@ router.post('/confirm/:confirm_token', async (req, res) => {
         <tr><td style="padding:16px 28px 28px;">
 
           <p style="font-size:15px;color:${C.gray700};line-height:1.7;margin:0 0 8px;">
-            Sehr geehrte${inq.anrede === 'Frau' ? '' : 'r'} ${inq.anrede} ${inq.nachname},
+            ${greeting(inq)}
           </p>
           <p style="font-size:14px;color:${C.gray600};line-height:1.7;margin:0 0 28px;">
             Ihre Buchung wurde erfolgreich bestätigt. Wir freuen uns darauf, Sie zu Ihrem Termin zu fahren!
