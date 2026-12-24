@@ -62,6 +62,12 @@ const ort = id => ORTE.find(o => o.id === id);
 /* ── Preis und Strecke: kommen fertig vom Server, derselbe Preis steht später in der Buchung ── */
 const flughafen = p => p.id === 'muc' || p.id === 't1' || /flughafen münchen|münchen[- ]flughafen|munich airport/i.test(p.addr);
 const wagenart = (pax, wunsch) => pax > 7 ? 'grossraumtaxi' : pax > 4 || wunsch === 'Van' ? 'van' : 'kombi';
+/* Fahrzeugwahl: ab 5 Personen passt nur das Großraumtaxi, darunter gilt wieder die eigene Wahl.
+   Liefert eine Funktion, die nach jeder Änderung der Personenzahl aufgerufen wird. */
+function fahrzeugwahl(el, start, pax, setze) {
+  let wunsch = start; const setz = wahl(el, v => { wunsch = v; setze(v, true); });
+  return () => { const gross = pax() > 4, v = gross ? 'Van' : wunsch; setz(v); $('[data-v="Kombi"]', el).disabled = gross; setze(v, false); };
+}
 const euro = p => p == null ? '' : p.toLocaleString('de-DE', { minimumFractionDigits: p % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
 const angebote = new Map();
 /* Festpreise für zwei Adressen. null = nicht gefunden oder Server nicht erreichbar */
@@ -217,7 +223,7 @@ const fahre = (e, von, nach, zeit) => {
 };
 const karte = $('#karte');
 if (karte) {
-  const S = { von: null, nach: null, vor: true, pax: 2, kind: 0, zahl: 'Bar', q: null, stand: 'leer' };
+  const S = { von: null, nach: null, vor: true, pax: 2, kind: 0, zahl: 'Bar', fz: 'Kombi', q: null, stand: 'leer' };
   const vonI = $('#von'), nachI = $('#nach'), dat = $('#dat'), zeit = $('#zeit'), hinweis = $('#hinweis');
   const schritte = $$('[data-schritt]', karte);
   const morgen = new Date(Date.now() + 864e5);
@@ -225,6 +231,7 @@ if (karte) {
   let nr = 0, preis = null;
 
   const wann = () => dat.value.split('-').reverse().join('.') + ', ' + zeit.value + ' Uhr';
+  const gross = () => wagenart(S.pax, S.fz) !== 'kombi';
   const kurz = () => S.von.label + ' nach ' + S.nach.label;
   const gleich = () => S.von && S.nach && S.von.addr === S.nach.addr;
 
@@ -234,7 +241,7 @@ if (karte) {
     if (gleich()) { a = 'Bitte zwei verschiedene Orte wählen'; b = ''; }
     else if (S.von && S.nach) {
       if (S.stand === 'laedt') { a = 'Preis wird berechnet'; b = 'Einen Moment bitte.'; }
-      else if (S.q) { preis = S.q.preise[wagenart(S.pax)]; a = streckentext(S.q); b = 'Festpreis für die ganze Fahrt, inkl. MwSt.'; }
+      else if (S.q) { preis = S.q.preise[wagenart(S.pax, S.fz)]; a = streckentext(S.q); b = 'Festpreis ' + (gross() ? 'im Großraumtaxi' : 'für die ganze Fahrt') + ', inkl. MwSt.'; }
       else { a = 'Preis gerade nicht verfügbar'; b = 'Bitte prüfen Sie die Adresse oder rufen Sie uns an.'; }
     }
     const p = euro(preis);
@@ -256,8 +263,9 @@ if (karte) {
   const setzNach = adressfeld(nachI, { anderer: () => S.von, setze: (p, warte) => { S.nach = p; if (warte) { S.stand = 'laedt'; nr++; male(); } else rechne(); } });
   $('#tausch').addEventListener('click', () => { [S.von, S.nach] = [S.nach, S.von]; setzVon(S.von); setzNach(S.nach); rechne(); });
   const setzWann = wahl('#wann', v => { S.vor = v === 'vor'; zeige(hinweis, false); male(); });
-  const setzPax = zaehler($('#pax'), 1, 8, S.pax, v => { S.pax = v; male(); if (paxAussen) paxAussen(v); });
-  buche = { pax: v => { S.pax = v; setzPax(v); male(); } };
+  const setzPax = zaehler($('#pax'), 1, 8, S.pax, v => { S.pax = v; wagen(); male(); if (paxAussen) paxAussen(v); });
+  buche = { pax: v => { S.pax = v; setzPax(v); wagen(); male(); } };
+  const wagen = fahrzeugwahl($('#fz'), 'Kombi', () => S.pax, (v, neu) => { S.fz = v; if (neu) { male(); zusammen(); } });
   [dat, zeit].forEach(e => e.addEventListener('change', () => zeige(hinweis, false)));
 
   function schritt(n, fokus) {
@@ -283,11 +291,15 @@ if (karte) {
   $('#zurueck').addEventListener('click', () => { schritt(0); rechne(); });
   /* Genaue Adresse: Straße aus Schritt 2 vor PLZ und Ort setzen */
   const adresse = (p, i) => p.genau ? p.addr : i.value.trim().length > 2 ? i.value.trim() + ', ' + p.addr.replace(/^.*?,\s*(?=\d{5} )/, '') : p.addr;
-  const zusammen = () => text($('#z-wann'), [wann(), personen(S.pax), euro(preis)].join(', '));
+  const eckdaten = p => [wann(), personen(S.pax)].concat(gross() ? 'Großraumtaxi' : [], euro(p)).join(', ');
+  const zusammen = () => {
+    text($('#z-wann'), eckdaten(preis));
+    $('#lang').href = 'anfrage.html?' + new URLSearchParams({ abholort: S.von.addr, zielort: S.nach.addr, datetime: dat.value + 'T' + zeit.value, fahrgaeste: S.pax, fahrzeug: S.fz });
+  };
   /* Preis für die genauen Adressen. true = unverändert */
   async function pruefe() {
     const q = await angebot(adresse(S.von, gv), adresse(S.nach, gn)); if (!q) return null;
-    const vorher = preis; S.q = q; preis = q.preise[wagenart(S.pax)]; zusammen(); return preis === vorher;
+    const vorher = preis; S.q = q; preis = q.preise[wagenart(S.pax, S.fz)]; zusammen(); return preis === vorher;
   }
   zaehler($('#kind'), 0, 3, 0, v => { S.kind = v; zeige($('#f-alter'), v > 0); });
   wahl('#zahl', v => { S.zahl = v; });
@@ -309,10 +321,10 @@ if (karte) {
       if (gleichgeblieben === null) melde('Diese Adresse finden wir nicht. Bitte prüfen Sie Straße und Hausnummer oder rufen Sie uns an: ' + TEL + '.');
       else if (!gleichgeblieben) melde(NEUER_PREIS(preis));
       else {
-        const j = await sende({ vorname, nachname, email: em.value.trim(), phone: tl.value.trim(), abholort: adresse(S.von, gv), zielort: adresse(S.nach, gn), abholdatum: dat.value, abholzeit: zeit.value, fahrgaeste: S.pax, preis, zahlung: S.zahl, kindersitz_kinder: S.kind, kinder_alter: S.kind ? al.value.trim() : '', flugnummer: $('#f-flug').hidden ? '' : fl.value.trim() });
+        const j = await sende({ vorname, nachname, email: em.value.trim(), phone: tl.value.trim(), abholort: adresse(S.von, gv), zielort: adresse(S.nach, gn), abholdatum: dat.value, abholzeit: zeit.value, fahrgaeste: S.pax, fahrzeug: S.fz, preis, zahlung: S.zahl, anmerkungen: $('#an').value.trim(), kindersitz_kinder: S.kind, kinder_alter: S.kind ? al.value.trim() : '', flugnummer: $('#f-flug').hidden ? '' : fl.value.trim() });
         if (j.neuerPreis) { preis = j.neuerPreis; zusammen(); melde(NEUER_PREIS(preis)); }
         else {
-          text($('#d-name'), 'Danke, ' + nm.value.trim() + '. Ihre Buchung ist eingegangen.'); text($('#d-kurz'), kurz()); text($('#d-wann'), [wann(), personen(S.pax), euro(j.preis)].join(', ')); text($('#d-nr'), j.buchungsnummer); text($('#d-mail'), em.value.trim()); zeige($('#d-nacht'), j.nacht);
+          text($('#d-name'), 'Danke, ' + nm.value.trim() + '. Ihre Buchung ist eingegangen.'); text($('#d-kurz'), kurz()); text($('#d-wann'), eckdaten(j.preis)); text($('#d-nr'), j.buchungsnummer); text($('#d-mail'), em.value.trim()); zeige($('#d-nacht'), j.nacht);
           schritt(2, true);
         }
       }
@@ -487,8 +499,8 @@ if (wagen) {
 /* ── Ausführliches Formular (anfrage.html) ── */
 const lang = $('#anfrageForm');
 if (lang) {
-  const F = n => lang.elements[n], q = new URLSearchParams(location.search), W = { pax: 1, gep: 0, baby: 0, kinder: 0, sitz: 0, anrede: '', fahrzeug: '', zahlung: 'Bar' };
-  const orte = {}, pb = $('#a-preis'); let preis = null, gezeigt = null, nr = 0;
+  const F = n => lang.elements[n], q = new URLSearchParams(location.search), W = { pax: 1, gep: 0, baby: 0, kinder: 0, sitz: 0, anrede: '', fahrzeug: 'Kombi', zahlung: 'Bar' };
+  const orte = {}, pb = $('#a-preis'); let preis = null, gezeigt = null, nr = 0, wunsch = 'Kombi', setzWagen = null;
   const addr = n => orte[n] && orte[n].label === F(n).value.trim() ? orte[n].addr : F(n).value.trim();
   const rueck = () => !!(F('rueckfahrt_datum').value && F('rueckfahrt_zeit').value);
   async function rechne() {
@@ -504,8 +516,10 @@ if (lang) {
   const heute = isoTag(new Date()); F('abholdatum').min = heute; F('rueckfahrt_datum').min = heute;
   const dt = q.get('datetime') || ''; if (/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(dt)) { F('abholdatum').value = dt.slice(0, 10); F('abholzeit').value = dt.slice(11, 16); }
   const p0 = Math.max(1, Math.min(8, parseInt(q.get('fahrgaeste'), 10) || 1)); W.pax = p0;
-  $$('[data-z]', lang).forEach(e => { const k = e.dataset.z; zaehler(e, k === 'pax' ? 1 : 0, { pax: 8, gep: 12 }[k] || 4, k === 'pax' ? p0 : 0, v => { W[k] = v; if (k === 'pax') rechne(); }); });
-  $$('[data-wahl]', lang).forEach(e => wahl(e, v => { W[e.dataset.wahl] = v; if (e.dataset.wahl === 'fahrzeug') rechne(); }));
+  $$('[data-z]', lang).forEach(e => { const k = e.dataset.z; zaehler(e, k === 'pax' ? 1 : 0, { pax: 8, gep: 12 }[k] || 4, k === 'pax' ? p0 : 0, v => { W[k] = v; if (k === 'pax') { wagen(); rechne(); } }); });
+  $$('[data-wahl]', lang).forEach(e => { if (e.dataset.wahl !== 'fahrzeug') wahl(e, v => { W[e.dataset.wahl] = v; }); });
+  const wagen = fahrzeugwahl($('[data-wahl="fahrzeug"]', lang), q.get('fahrzeug') === 'Van' ? 'Van' : 'Kombi', () => W.pax, (v, neu) => { W.fahrzeug = v; if (neu) rechne(); });
+  wagen();
   ['rueckfahrt_datum', 'rueckfahrt_zeit'].forEach(n => F(n).addEventListener('change', rechne));
   rechne();
   const PF = { vorname: 'Bitte geben Sie Ihren Vornamen an.', nachname: 'Bitte geben Sie Ihren Nachnamen an.', email: 'An diese Adresse schicken wir die Bestätigung.', phone: 'Wir brauchen eine Nummer für Rückfragen.', abholort: 'Bitte geben Sie an, wo wir Sie abholen.', zielort: 'Bitte geben Sie Ihr Ziel an.', abholdatum: 'Bitte wählen Sie ein Datum.', abholzeit: 'Bitte wählen Sie eine Uhrzeit.' };

@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=29aa695b">
+<link rel="stylesheet" href="styles.css?v=1c3c2c3b">
 </head>
 <body>
 <!-- Erzeugt mit tools/build.py, Änderungen bitte dort -->
@@ -32,7 +32,7 @@
 <div class="f pos"><label for="a-abholort">Abholort</label><input class="in" id="a-abholort" name="abholort" autocomplete="off" placeholder="Straße, Ort oder Flughafen"></div><div class="f pos"><label for="a-zielort">Zielort</label><input class="in" id="a-zielort" name="zielort" autocomplete="off" placeholder="Straße, Ort oder Flughafen"></div>
 <div class="f d h"><label for="a-abholdatum">Datum</label><input class="in" id="a-abholdatum" name="abholdatum" type="date"></div><div class="f d h"><label for="a-abholzeit">Uhrzeit</label><input class="in" id="a-abholzeit" name="abholzeit" type="time"></div><div class="f d"><label for="a-flugnummer">Flugnummer (optional)</label><input class="in" id="a-flugnummer" name="flugnummer" placeholder="LH 1234" autocomplete="off"></div>
 <div class="f d h"><span>Personen</span><div class="stp" id="z-pax" data-z="pax"><button type="button" aria-label="Eine Person weniger"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></svg></button><b aria-live="polite">1</b><button type="button" aria-label="Eine Person mehr"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></button></div></div><div class="f d h"><span>Gepäckstücke</span><div class="stp" id="z-gep" data-z="gep"><button type="button" aria-label="Ein Gepäckstück weniger"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></svg></button><b aria-live="polite">1</b><button type="button" aria-label="Ein Gepäckstück mehr"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></button></div></div>
-<div class="f g"><span>Fahrzeug</span><div class="seg" data-wahl="fahrzeug" role="group" aria-label="Fahrzeug"><button type="button" data-v="" class="on" aria-pressed="true">Egal</button><button type="button" data-v="Kombi" class="" aria-pressed="false">Kombi</button><button type="button" data-v="Van" class="" aria-pressed="false">Großraum</button></div></div>
+<div class="f g"><span>Fahrzeug</span><div class="seg" data-wahl="fahrzeug" role="group" aria-label="Fahrzeug"><button type="button" data-v="Kombi" class="on" aria-pressed="true">Kombi</button><button type="button" data-v="Van" class="" aria-pressed="false">Großraum (Bus)</button></div></div>
 </div></fieldset>
 <fieldset><legend>Rückfahrt (optional)</legend><div class="felder"><div class="f d h"><label for="a-rueckfahrt_datum">Datum</label><input class="in" id="a-rueckfahrt_datum" name="rueckfahrt_datum" type="date"></div><div class="f d h"><label for="a-rueckfahrt_zeit">Uhrzeit</label><input class="in" id="a-rueckfahrt_zeit" name="rueckfahrt_zeit" type="time"></div></div></fieldset>
 <fieldset><legend>Kindersitze, kostenlos</legend><div class="felder">
@@ -41,7 +41,7 @@
 <div class="f g"><span>Anrede (optional)</span><div class="seg" data-wahl="anrede" role="group" aria-label="Anrede"><button type="button" data-v="" class="on" aria-pressed="true">Keine Angabe</button><button type="button" data-v="Frau" class="" aria-pressed="false">Frau</button><button type="button" data-v="Herr" class="" aria-pressed="false">Herr</button></div></div>
 <div class="f"><label for="a-vorname">Vorname</label><input class="in" id="a-vorname" name="vorname" autocomplete="given-name"></div><div class="f"><label for="a-nachname">Nachname</label><input class="in" id="a-nachname" name="nachname" autocomplete="family-name"></div>
 <div class="f"><label for="a-email">E-Mail</label><input class="in" id="a-email" name="email" type="email" autocomplete="email"></div><div class="f"><label for="a-phone">Telefon oder WhatsApp</label><input class="in" id="a-phone" name="phone" type="tel" autocomplete="tel"></div>
-<div class="f g"><span>Bezahlen</span><div class="seg" data-wahl="zahlung" role="group" aria-label="Bezahlen"><button type="button" data-v="Bar" class="on" aria-pressed="true">Bar</button><button type="button" data-v="Karte" class="" aria-pressed="false">Karte</button><button type="button" data-v="Rechnung (Firma)" class="" aria-pressed="false">Firma, Rechnung</button></div></div>
+<div class="f g"><span>Bezahlen</span><div class="seg" data-wahl="zahlung" role="group" aria-label="Bezahlen"><button type="button" data-v="Bar" class="on" aria-pressed="true">Bar</button><button type="button" data-v="Karte" class="" aria-pressed="false">Karte</button></div></div>
 <div class="f g"><label for="a-anm">Anmerkungen (optional)</label><textarea class="in" id="a-anm" name="anmerkungen"></textarea></div>
 </div></fieldset>
 <div><div class="gesamt" id="a-preis" aria-live="polite"><b></b><span></span></div>
@@ -59,6 +59,6 @@
 <p style="font-size:15px;line-height:1.55">N &amp; N Taxi GbR<br>Eisvogelweg 2, 85356 Freising<br><br>© 2026 N &amp; N Taxi GbR</p>
 </div></footer>
 </div>
-<script src="site.js?v=29aa695b"></script>
+<script src="site.js?v=1c3c2c3b"></script>
 </body>
 </html>

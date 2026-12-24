@@ -180,7 +180,8 @@ ink = lambda *l: '<ul class="ink">' + ''.join(f'<li>{ico("check", 22)}{x}</li>' 
 adr = 'autocomplete="off" placeholder="Straße, Ort oder Flughafen"'
 
 # ── Startseite ───────────────────────────────────────────────────
-ZAHL = [('Bar', 'Bar'), ('Karte', 'Karte'), ('Rechnung (Firma)', 'Firma, Rechnung')]
+ZAHL = [('Bar', 'Bar'), ('Karte', 'Karte')]
+WAGEN = [('Kombi', 'Kombi'), ('Van', 'Großraum (Bus)')]
 start = f'''<section class="hero fahrt" id="buchen">
 <div class="bg"><img src="images/fahrt.webp" alt="Hellelfenbeinfarbenes Taxi auf der Landstraße, am Horizont die Alpen" width="1920" height="1072" fetchpriority="high"></div>
 <div class="wrap">
@@ -214,12 +215,14 @@ start = f'''<section class="hero fahrt" id="buchen">
 {feld('fl', 'Flugnummer (optional)', 'placeholder="LH 1234" autocomplete="off"').replace('class="f"', 'class="f" id="f-flug"')}
 <div class="f"><span>Kindersitze, kostenlos</span>{stp('kind', 'Ein Kindersitz')}</div>
 {feld('al', 'Alter der Kinder', 'placeholder="z. B. 2 und 6 Jahre" autocomplete="off"').replace('class="f"', 'class="f" id="f-alter" hidden')}
-<div class="f w"><span>Bezahlen</span>{seg('id="zahl"', 'Bezahlen', ZAHL)}</div>
+<div class="f"><span>Fahrzeug</span>{seg('id="fz"', 'Fahrzeug', WAGEN)}</div>
+<div class="f"><span>Bezahlen</span>{seg('id="zahl"', 'Bezahlen', ZAHL)}</div>
+{feld('an', 'Anmerkung (optional)', 'maxlength="500" placeholder="z. B. viel Gepäck" autocomplete="off"', 'f anm')}
 <button type="submit" class="btn y" id="senden">Jetzt buchen</button>
 <p class="klein w">Mit der Buchung gelten unsere <a href="agb.html">AGB</a>. Hinweise zum <a href="datenschutz.html">Datenschutz</a>.</p>
 </form>
 <p class="meld" id="nein" role="alert" hidden></p>
-<p class="lang">Hin- und Rückfahrt oder besondere Wünsche? <a id="lang" href="anfrage.html">Zum ausführlichen Formular</a></p>
+<p class="lang">Auch die Rückfahrt buchen? <a id="lang" href="anfrage.html">Zum ausführlichen Formular</a></p>
 </div>
 <div class="fertig" data-schritt="2" hidden>
 <div><h3 id="d-name" tabindex="-1" data-fokus></h3><p><b id="d-kurz"></b><br><span id="d-wann"></span></p><p style="margin-top:8px">Buchungsnummer: <b id="d-nr"></b></p><p style="color:#445766">Eine E-Mail mit allen Angaben ist unterwegs an <b id="d-mail"></b>. Wir prüfen die Fahrt und schicken Ihnen dann die verbindliche Bestätigung. Fragen? <a href="{TELN}">{TEL}</a></p><p id="d-nacht" hidden style="margin-top:10px"><b>Ihre Fahrt liegt in der Nacht.</b> Bitte rufen Sie uns zur Sicherheit zusätzlich kurz an.</p></div>
@@ -354,7 +357,7 @@ seite('anfrage.html', 'Fahrt buchen – Taxi Freising', 'Taxi in Freising oder z
 {p('abholort', 'Abholort', adr, 'f pos')}{p('zielort', 'Zielort', adr, 'f pos')}
 {p('abholdatum', 'Datum', 'type="date"', 'f d h')}{p('abholzeit', 'Uhrzeit', 'type="time"', 'f d h')}{p('flugnummer', 'Flugnummer (optional)', 'placeholder="LH 1234" autocomplete="off"', 'f d')}
 <div class="f d h"><span>Personen</span>{stp('z-pax', 'Eine Person', ' data-z="pax"')}</div><div class="f d h"><span>Gepäckstücke</span>{stp('z-gep', 'Ein Gepäckstück', ' data-z="gep"')}</div>
-<div class="f g"><span>Fahrzeug</span>{seg('data-wahl="fahrzeug"', 'Fahrzeug', [('', 'Egal'), ('Kombi', 'Kombi'), ('Van', 'Großraum')])}</div>
+<div class="f g"><span>Fahrzeug</span>{seg('data-wahl="fahrzeug"', 'Fahrzeug', WAGEN)}</div>
 </div></fieldset>
 <fieldset><legend>Rückfahrt (optional)</legend><div class="felder">{p('rueckfahrt_datum', 'Datum', 'type="date"', 'f d h')}{p('rueckfahrt_zeit', 'Uhrzeit', 'type="time"', 'f d h')}</div></fieldset>
 <fieldset><legend>Kindersitze, kostenlos</legend><div class="felder">

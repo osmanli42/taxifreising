@@ -36,7 +36,7 @@ a{color:#122B40}a:hover{color:#00558C}
 .f>.err{color:#B3261E;font-size:15px;font-weight:600}
 .drop{position:absolute;z-index:9;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:10px;box-shadow:0 18px 44px -10px rgba(18,43,64,.45),0 0 0 1px #D3DDE3;padding:6px;max-height:292px;overflow:auto}
 .drop button{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:50px;justify-content:center;padding:5px 10px;border:0;background:none;border-radius:8px;text-align:left;line-height:1.25;font-weight:600}.drop button:hover{background:#FFF1B8}.drop small{font-weight:500;color:#50626F;font-size:14px}
-.seg{display:flex;background:#E4EBEF;border-radius:10px;padding:4px;gap:4px}.seg button{flex:1;min-height:44px;border:0;border-radius:7px;background:none;font-weight:600;padding:0 14px;white-space:nowrap}.seg button.on{background:#122B40;color:#fff}
+.seg{display:flex;background:#E4EBEF;border-radius:10px;padding:4px;gap:4px}.seg button{flex:1;min-height:44px;border:0;border-radius:7px;background:none;font-weight:600;padding:0 14px;white-space:nowrap}.seg button.on{background:#122B40;color:#fff}.seg button:disabled{color:#8397A3;cursor:not-allowed}
 .stp{display:flex;align-items:center;justify-content:space-between;height:50px;border:1.5px solid #B4C2CB;border-radius:10px;background:#fff}.stp button{width:46px;height:46px;border:0;background:none;display:grid;place-items:center;border-radius:8px}.stp button:hover{background:#FFF1B8}.stp svg{width:18px;height:18px}.stp b{font-size:19px;font-variant-numeric:tabular-nums}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .way{display:flex;align-items:center;gap:16px;width:100%;min-height:54px;padding:0 44px 0 20px;border:0;background:#FFCC00;color:#12202C!important;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);border-radius:8px 0 0 8px;font:600 22px/1 "Barlow Semi Condensed",Barlow,sans-serif!important;text-align:left;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .18s}
@@ -121,6 +121,7 @@ html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 @media (max-width:360px){.anf .seg button{padding:0 6px;font-size:15px}}
 
 .dt>.klein{grid-column:1/-1;margin:0}
+@media (min-width:1081px){.dt>.f.anm{grid-column:1/span 9}}
 .gesamt{background:#fff;border:1px solid #D9E1E6;border-left:6px solid #FFCC00;border-radius:10px;padding:16px 20px;margin-bottom:18px;max-width:640px}.gesamt b{display:block;font:700 40px/1.1 'Barlow Semi Condensed',sans-serif}.gesamt b:empty{display:none}.gesamt span{color:#445766}
 @media (max-width:860px){.plan{height:auto;aspect-ratio:10/11;max-height:680px;width:100%}.duo{gap:16px!important}#wege{height:auto;overflow:visible;padding:0}#wege:not(.alle) [data-mehr]:not(.da){display:none}#wegemehr:not([hidden]){display:inline-flex}}
 @media (max-width:640px){.erg{padding:14px 16px}.erg b{font-size:18px}.erg strong{font-size:32px}}

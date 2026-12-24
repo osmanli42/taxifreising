@@ -70,6 +70,7 @@ html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 @media (max-width:360px){.anf .seg button{padding:0 6px;font-size:15px}}
 
 .dt>.klein{grid-column:1/-1;margin:0}
+@media (min-width:1081px){.dt>.f.anm{grid-column:1/span 9}}
 .gesamt{background:#fff;border:1px solid #D9E1E6;border-left:6px solid #FFCC00;border-radius:10px;padding:16px 20px;margin-bottom:18px;max-width:640px}.gesamt b{display:block;font:700 40px/1.1 'Barlow Semi Condensed',sans-serif}.gesamt b:empty{display:none}.gesamt span{color:#445766}
 @media (max-width:860px){.plan{height:auto;aspect-ratio:10/11;max-height:680px;width:100%}.duo{gap:16px!important}#wege{height:auto;overflow:visible;padding:0}#wege:not(.alle) [data-mehr]:not(.da){display:none}#wegemehr:not([hidden]){display:inline-flex}}
 @media (max-width:640px){.erg{padding:14px 16px}.erg b{font-size:18px}.erg strong{font-size:32px}}
